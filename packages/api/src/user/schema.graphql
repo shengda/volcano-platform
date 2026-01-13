@@ -1,0 +1,68 @@
+scalar UserId
+
+extend type Query {
+  user(id: UserId): User
+
+  """
+  Queries for a set of users within an organization.
+  """
+  users(request: QueryUsersRequest!): QueryUsersResponse!
+}
+
+#
+# #region query users {{{
+#
+
+input QueryUsersRequest {
+  """
+  The organization to scope this request to. The caller must be active
+  within this organization.
+  """
+  organizationId: OrganizationId!
+
+  """
+  If specified, must not be empty. Filters for users with these email
+  addresses.
+
+  If unset, results are not filtered by email address.
+  """
+  email: [Email!]
+}
+
+type QueryUsersResponse {
+  """
+  The list of users returned by the query.
+  """
+  users: [User!]!
+}
+
+#
+# #endregion query users }}}
+#
+
+extend type Mutation {
+  register(input: RegisterUserInput!): User!
+  updateUser(input: UpdateUserInput!): User!
+  """
+  Resend email verification to a user using Auth0 API.
+  """
+  resendEmailVerification(userId: String!): Boolean!
+}
+
+type User {
+  id: UserId!
+  firstName: String!
+  lastName: String!
+  email: Email!
+  createdAt: DateTime!
+}
+
+input RegisterUserInput {
+  firstName: String!
+  lastName: String!
+}
+
+input UpdateUserInput {
+  firstName: String!
+  lastName: String!
+}

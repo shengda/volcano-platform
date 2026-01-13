@@ -1,0 +1,255 @@
+type AutomationCancelled @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  automationNonce: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AutomationCreated @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  isOnchain: Boolean! # bool
+  offchainFunctionHash: String! # string
+  automationNonce: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AutomationExecuted @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  automationNonce: BigInt! # uint256
+  transactionIndex: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AutomationPaused @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  automationNonce: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AutomationPending @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  pendingTxHash: Bytes! # bytes32
+  automationNonce: BigInt! # uint256
+  transactionIndex: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AutomationUnpaused @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  automationNonce: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type OwnershipTransferred @entity(immutable: true) {
+  id: Bytes!
+  previousOwner: Bytes! # address
+  newOwner: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AccessListSet @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  target: Bytes! # address
+  accesslistHash: Bytes! # bytes32
+  functionAccesses: Bytes
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+type AddedDelegateToGroup @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  delegate: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type AddedGroupToSafe @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  safe: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type DelegateTxExecutionFailure @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  delegate: Bytes! # address
+  delegateTxHash: Bytes! # bytes32
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type DelegateTxExecutionSuccess @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  delegate: Bytes! # address
+  delegateTxHash: Bytes! # bytes32
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type EditorDelegateAdded @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  editor: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type EditorDelegateRemoved @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  editor: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type EditorSet @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  editor: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type GroupPolicyAccessSet @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  policyAccessHash: Bytes! # bytes32
+  # policies: [Bytes!]! # address[]
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type RemovedDelegateFromGroup @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  delegate: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type RemovedGroupFromSafe @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  safe: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+type DestinationAdded @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  token: Bytes! # address
+  destination: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type DestinationRemoved @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  token: Bytes! # address
+  destination: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type SpendingLimitsSet @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  token: Bytes! # address
+  limitHash: Bytes! # bytes32
+  limits: Bytes
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+type SwapLimitsSet @entity(immutable: true) {
+  id: Bytes!
+  groupId: Bytes! # bytes32
+  inputToken: Bytes! # address
+  limitHash: Bytes! # bytes32
+  limits: Bytes
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type CalculatedSellAmount @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  taskId: Bytes! # bytes32
+  amountToSellPerStep: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type ReceivedTokenAmounts @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  amount: BigInt! # uint256
+  tokenAddress: Bytes! # address
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type PreLiquidateInfo @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  totalLiquidity: BigInt! # uint256
+  liquidityToRemove: BigInt! # uint256
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type IntentActionComplete @entity(immutable: true) {
+  id: Bytes!
+  safe: Bytes! # address
+  safeIntentHash: Bytes! # bytes32
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}

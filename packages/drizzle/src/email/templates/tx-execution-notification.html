@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+        background-color: #f4f4f4;
+        color: #404040;
+      }
+      .container {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: #ffffff;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
+      .content {
+        padding: 2rem;
+        background: #ffffff;
+        border-radius: 8px;
+        text-align: center;
+      }
+      h1 {
+        color: #333333;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      h2 {
+        color: #333333;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+      h3 {
+        color: #333333;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: #606060;
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      .button {
+        display: inline-block;
+        background-color: #3b82f6;
+        color: white !important;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 1rem;
+      }
+      .button:hover {
+        background-color: #2563eb;
+      }
+      .social-icons a {
+        display: inline-block;
+        margin: 0 0.5rem;
+        padding: 0.5rem;
+        border-radius: 50%;
+        background-color: #f9f9f9;
+        transition: background-color 0.3s ease;
+      }
+      .social-icons a:hover {
+        background-color: #f0f0f0;
+      }
+      .social-icons img {
+        width: 24px;
+        height: 24px;
+      }
+      .unsubscribe-label {
+        font-size: 0.875rem;
+        color: #888888;
+        margin-top: 1.5rem;
+        text-align: center;
+      }
+      .link {
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .footer {
+        font-size: 0.75rem;
+        color: #888888;
+        margin-top: 2rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <table
+        width="100%"
+        cellspacing="0"
+        cellpadding="0"
+        border="0"
+        style="border-collapse: separate; border-spacing: 0 1.5rem"
+      >
+        <tr>
+          <td class="content">
+            <img
+              src="https://storage.googleapis.com/fountain-static-images/logo-full-128.png"
+              width="188"
+              height="24"
+              style="margin-bottom: 1.5rem"
+              alt="Fountain Logo"
+            />
+            <h1>Transaction Executed</h1>
+            <p>An automated transaction was executed on {{ timestampText }}.</p>
+            <h2>Asset movements:</h2>
+            {% if outgoingTransfers|length %}
+            <hr />
+            <h3>Outgoing:</h3>
+            {% for transfer in outgoingTransfers %} {% if transfer.fromName and
+            transfer.toName %}
+            <p>
+              <strong
+                >{{ transfer.fromName }} | {{ transfer.fromAddressTrunc
+                }}</strong
+              >
+            </p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+            <p>to</p>
+            <p>
+              <strong
+                >{{ transfer.toName }} | {{ transfer.toAddressTrunc }}</strong
+              >
+            </p>
+
+            {% elif transfer.fromName %}
+            <p>
+              <strong
+                >{{ transfer.fromName }} | {{ transfer.fromAddressTrunc
+                }}</strong
+              >
+            </p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+
+            {% elif transfer.toName %}
+            <p>
+              <strong
+                >{{ transfer.toName }} | {{ transfer.toAddressTrunc }}</strong
+              >
+            </p>
+            <p>received</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+
+            {% else %}
+            <p><strong>{{ transfer.fromAddress }}</strong></p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+            <p>to</p>
+            <p><strong>{{ transfer.toAddress }}</strong></p>
+            {% endif %}
+            <br />
+            {% endfor %} {% endif %} {% if incomingTransfers|length %}
+            <hr />
+            <h3>Incoming:</h3>
+            {% for transfer in incomingTransfers %} {% if transfer.fromName and
+            transfer.toName %}
+            <p>
+              <strong
+                >{{ transfer.fromName }} | {{ transfer.fromAddressTrunc
+                }}</strong
+              >
+            </p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+            <p>to</p>
+            <p>
+              <strong
+                >{{ transfer.toName }} | {{ transfer.toAddressTrunc }}</strong
+              >
+            </p>
+
+            {% elif transfer.fromName %}
+            <p>
+              <strong
+                >{{ transfer.fromName }} | {{ transfer.fromAddressTrunc
+                }}</strong
+              >
+            </p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+
+            {% elif transfer.toName %}
+            <p>
+              <strong
+                >{{ transfer.toName }} | {{ transfer.toAddressTrunc }}</strong
+              >
+            </p>
+            <p>received</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+
+            {% else %}
+            <p><strong>{{ transfer.fromAddress }}</strong></p>
+            <p>sent</p>
+            <p><strong>{{ transfer.value }} {{ transfer.symbol }}</strong></p>
+            <p>to</p>
+            <p><strong>{{ transfer.toAddress }}</strong></p>
+            {% endif %}
+            <br />
+            {% endfor %} {% endif %}
+
+            <hr />
+            <p>Gas fee: {{ gasFee }}</p>
+
+            <p>
+              <em
+                >Note: ETH transfers may not appear in this email. To view
+                details about ETH transfers, click the button below.</em
+              >
+            </p>
+
+            <a href="{{ automationUrl }}" class="button"
+              >View Transaction Details</a
+            >
+          </td>
+        </tr>
+        <tr>
+          <td class="unsubscribe-label">
+            You’re receiving this email because you have an account in Fountain.
+            If you are not sure why you’re receiving this, please contact us
+            through our
+            <a href="#" class="link">Support Center</a> or
+            <a href="#" class="link">Unsubscribe</a>.
+          </td>
+        </tr>
+        <tr>
+          <td class="social-icons" style="text-align: center">
+            <a href="https://twitter.com/joinfountain" target="_blank">
+              <img
+                src="https://img.icons8.com/?size=100&id=YfCbGWCWcuar&format=png&color=525252"
+                alt="Twitter"
+              />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/fountainplatform"
+              target="_blank"
+            >
+              <img
+                src="https://img.icons8.com/?size=100&id=98960&format=png&color=525252"
+                alt="LinkedIn"
+              />
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td class="footer">© 2024 Fountain. All rights reserved.</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

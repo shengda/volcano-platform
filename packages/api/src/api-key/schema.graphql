@@ -1,0 +1,30 @@
+# File: apiKey/schema.graphql
+
+scalar ApiKeyId
+
+type ApiKey {
+  id: ApiKeyId!
+  name: String!
+  key: String!
+  lastUsed: DateTime
+  createdAt: DateTime!
+}
+
+extend type Query {
+  apiKeys: [ApiKey!]!
+}
+
+extend type Mutation {
+  createApiKey(input: CreateApiKeyInput!): ApiKey!
+  updateApiKey(input: UpdateApiKeyInput!): ApiKey!
+  deleteApiKey(id: ApiKeyId!): ApiKey!
+}
+
+input CreateApiKeyInput {
+  name: String!
+}
+
+input UpdateApiKeyInput {
+  id: ApiKeyId!
+  name: String!
+}

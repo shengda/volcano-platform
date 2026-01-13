@@ -1,0 +1,60 @@
+scalar InvitationId
+
+extend type Query {
+  invitation(id: InvitationId!): Invitation!
+  pendingInvitations(orgId: OrganizationId!): PendingInvitationsResponse!
+  userPendingInvitations(email: Email!): [Invitation!]!
+}
+
+type PendingInvitationsResponse {
+  invitations: [Invitation!]!
+}
+
+extend type Mutation {
+  inviteUsers(
+    input: [InviteUserInput!]!
+    organizationId: OrganizationId!
+  ): [Invitation!]!
+  # Accept invite does three operations:
+  # 1. It accepts the invite if it has not yet expired
+  # 2. It creates the user if no such user already exists and updates the name
+  # 3. It adds the user to the organization
+  acceptInvite(input: InviteAcceptInput!): User!
+  rejectInvite(id: InvitationId!): InvitationId!
+  deleteInvite(id: InvitationId!): InvitationId!
+  resendInvite(id: InvitationId!): InvitationId!
+}
+
+enum InvitationStatus {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+input InviteUserInput {
+  email: Email!
+  firstName: String!
+  lastName: String!
+  role: RoleType!
+}
+
+input InviteAcceptInput {
+  id: InvitationId!
+  # These fields are included again because the user can change it while accepting their invite.
+  firstName: String
+  lastName: String
+}
+
+type Invitation {
+  id: InvitationId!
+  firstName: String!
+  lastName: String!
+  email: Email!
+  invitedByUser: User!
+  organization: Organization!
+  expiry: DateTime!
+  status: InvitationStatus!
+  role: Role!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}

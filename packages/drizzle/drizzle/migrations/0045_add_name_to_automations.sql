@@ -1,0 +1,1 @@
+ALTER TABLE "start_automation_transactions" ADD COLUMN "name" varchar(256);

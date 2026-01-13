@@ -1,0 +1,72 @@
+---
+import Card from "./Card.astro";
+import ClockIcon from "astro-heroicons/solid/Clock.astro";
+import BoltIcon from "astro-heroicons/solid/Bolt.astro";
+import triggerImage from "../../public/trigger.png";
+import automationImage from "../../public/automation.png";
+---
+
+<div class="w-full px-4 py-10 md:px-28 md:py-16" id="feature">
+  <div
+    class="mb-14 flex w-full flex-col items-center gap-9 text-center md:flex-row md:text-start"
+  >
+    <div class="w-full md:w-1/2">
+      <p class="mb-2 font-kanit text-[20px] leading-none text-[#0083F9]">
+        Transaction Automation
+      </p>
+
+      <p class="font-kanit text-[40px] font-[600] leading-[44px] md:hidden">
+        Enhance Capital Security and Efficiency
+      </p>
+      <div class="hidden md:block">
+        <p class="font-kanit text-[40px] font-[600] leading-[44px]">
+          Enhance Capital Security
+        </p>
+        <p class="font-kanit text-[40px] font-[600] leading-[44px]">
+          and Efficiency
+        </p>
+      </div>
+    </div>
+    <p class="w-full font-poppins leading-[26px] text-[#445678] md:w-1/2">
+      Fountain’s Transaction Builder engine enables customized transaction
+      workflows creation that can be executed automatically based on onchain or
+      off-chain data. From account rebalancing, automatic staking/restaking to
+      complex trading strategies, Fountain empowers you to optimize your
+      processes efficiently.
+    </p>
+  </div>
+  <div class="flex w-full flex-col gap-9 md:flex-row">
+    <Card className="h-max w-full md:w-1/2">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F7FF]"
+        >
+          <ClockIcon class="h-[18px] w-[18px] text-[#0083F9]" />
+        </div>
+        <p class="font-kanit text-[20px] text-[#070E12]">
+          Schedule and Recurring
+        </p>
+      </div>
+      <p class="my-2 mb-3 font-poppins text-[#7D8DAC]">
+        Automates transaction executions based on schedules or events.
+      </p>
+      <img src={automationImage.src} alt="H" />
+    </Card>
+    <Card className="w-full md:w-1/2">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F7FF]"
+        >
+          <BoltIcon class="h-[18px] w-[18px] text-[#0083F9]" />
+        </div>
+        <p class="font-kanit text-[20px] text-[#070E12]">Trigger</p>
+      </div>
+      <p class="my-2 mb-3 font-poppins leading-[26px] text-[#7D8DAC]">
+        Enables automated actions based on predefined conditions, enhancing
+        workflow automation and enabling real-time responses to financial
+        events.
+      </p>
+      <img src={triggerImage.src} alt="H" />
+    </Card>
+  </div>
+</div>

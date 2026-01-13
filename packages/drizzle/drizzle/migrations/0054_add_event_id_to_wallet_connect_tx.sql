@@ -1,0 +1,1 @@
+ALTER TABLE "wallet_connect_txs" ADD COLUMN "event_id" varchar(256);

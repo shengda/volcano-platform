@@ -1,0 +1,29 @@
+*Transaction Executed*
+An automated transaction was executed on {{ timestampText }}.
+*Asset movements*:
+{% if outgoingTransfers|length %}
+Outgoing:
+{% for transfer in outgoingTransfers %}{% if transfer.fromName and transfer.toName %}
+*{{ transfer.fromName }}* | `{{ transfer.fromAddressTrunc }}` sent *{{ transfer.value }} {{ transfer.symbol }}* to *{{ transfer.toName }}* | `{{ transfer.toAddressTrunc }}`
+{% elif transfer.fromName %}
+*{{ transfer.fromName }}* | `{{ transfer.fromAddressTrunc }}` sent *{{ transfer.value }} {{ transfer.symbol }}*
+{% elif transfer.toName %}
+*{{ transfer.toName }}* | `{{ transfer.toAddressTrunc }}` received *{{ transfer.value }} {{ transfer.symbol }}*
+{% else %}
+`{{ transfer.fromAddress }}` sent *{{ transfer.value }} {{ transfer.symbol }}* to `{{ transfer.toAddress }}`
+{% endif %}{% endfor %}{% endif %}
+{% if incomingTransfers|length %}
+Incoming:
+{% for transfer in incomingTransfers %}{% if transfer.fromName and transfer.toName %}
+*{{ transfer.fromName }}* | `{{ transfer.fromAddressTrunc }}` sent *{{ transfer.value }} {{ transfer.symbol }}* to *{{ transfer.toName }}* | `{{ transfer.toAddressTrunc }}`
+{% elif transfer.fromName %}
+*{{ transfer.fromName }}* | `{{ transfer.fromAddressTrunc }}` sent *{{ transfer.value }} {{ transfer.symbol }}*
+{% elif transfer.toName %}
+*{{ transfer.toName }}* | `{{ transfer.toAddressTrunc }}` received *{{ transfer.value }} {{ transfer.symbol }}*
+{% else %}
+`{{ transfer.fromAddress }}` sent *{{ transfer.value }} {{ transfer.symbol }}* to `{{ transfer.toAddress }}`
+{% endif %}{% endfor %}{% endif %}
+Gas fee: {{ gasFee }}
+    
+Note: ETH transfers may not appear in this message. To see details about ETH transfers, view the automation in Fountain:
+{{ automationUrl }}

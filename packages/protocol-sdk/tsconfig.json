@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "lib": ["es2023"],
+    "types": ["@openzeppelin/hardhat-upgrades"],
+    "module": "node16",
+    "target": "es2022",
+    "rootDir": ".",
+
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node16",
+
+    "noEmit": true,
+    "noImplicitAny": false,
+    // protocol-kit bad safe
+    "noUnusedLocals": false,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "noImplicitReturns": true,
+    "allowUnusedLabels": false,
+    "noImplicitOverride": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": false
+  },
+  "exclude": ["node_modules", "**/Multi_send.ts"],
+  "include": ["src/**/*.ts"]
+}

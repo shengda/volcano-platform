@@ -1,0 +1,76 @@
+language: typescript
+dependsOn:
+  - common
+  - drizzle
+  - protocol-sdk
+  - solidity
+
+tasks:
+  dev:
+    deps:
+      - build
+    command: node --watch -r ts-node/register/transpile-only ./src/server.ts
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true
+
+  typewatch:
+    command: tsc --noEmit --watch
+    local: true
+
+  check:
+    deps:
+      - depcruise
+      - format
+      - lint
+      - typecheck
+    command: noop
+    local: true
+
+  depcruise:
+    command: depcruise src/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+
+  typecheck:
+    deps:
+      - build
+      - protocol-sdk:typecheck
+      - common:typecheck
+      - solidity:typecheck
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .
+
+  vitest:
+    deps:
+      - common:vitest
+      - protocol-sdk:vitest
+      - build
+    command: vitest --run --pool=forks
+
+  hardhat:
+    deps:
+      - solidity:hardhat
+      - protocol-sdk:hardhat
+      - build
+    command: hardhat test
+
+  # Build tasks
+  build:
+    deps:
+      - protocol-sdk:build
+    command: noop

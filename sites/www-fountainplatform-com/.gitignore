@@ -1,0 +1,6 @@
+# Build output
+dist/
+public/bundle.css
+
+# Firebase caching
+.firebase/

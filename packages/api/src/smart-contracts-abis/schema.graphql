@@ -1,0 +1,64 @@
+scalar AbiId
+
+extend type Query {
+  """
+  Get the custom ABI for a contract in a chain.
+  """
+  customAbis(chainId: ChainId!, organizationId: OrganizationId!): [CustomAbi!]!
+}
+
+extend type Mutation {
+  """
+  Create a custom ABI for a contract in a chain.
+  """
+  createCustomAbi(input: CreateCustomAbiInput!): CustomAbi!
+}
+
+type CustomAbi {
+  id: AbiId
+  """
+  The chain ID where the contract is deployed.
+  """
+  chainId: ChainId!
+
+  """
+  The address of the contract.
+  """
+  contractAddress: Address!
+
+  """
+  The custom ABI for the contract.
+  """
+  abi: String!
+  """
+  Name of the contract
+  """
+  name: String!
+}
+
+# To store the custom ABI for a contract in a chain
+input CreateCustomAbiInput {
+  """
+  The chain ID where the contract is deployed.
+  """
+  chainId: ChainId!
+
+  """
+  The address of the contract.
+  """
+  contractAddress: Address!
+
+  """
+  The custom ABI for the contract.
+  """
+  abi: String!
+
+  """
+  Organization ID where is gonna be stored the ABI.
+  """
+  organizationId: OrganizationId!
+  """
+  Name of the contract
+  """
+  name: String!
+}

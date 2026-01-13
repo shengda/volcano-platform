@@ -1,0 +1,17 @@
+---
+import { twMerge } from "tailwind-merge";
+interface Props {
+  className?: string;
+}
+
+const { className } = Astro.props;
+---
+
+<div
+  class={twMerge(
+    "rounded-xl border border-solid border-gray-200 bg-white p-5 shadow",
+    className
+  )}
+>
+  <slot />
+</div>

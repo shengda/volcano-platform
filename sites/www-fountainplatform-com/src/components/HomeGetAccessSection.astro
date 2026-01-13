@@ -1,0 +1,35 @@
+---
+import GetAccessButton from "./GetAccessButton.astro";
+import diamond from "../../public/diamond.jpg";
+import halfDiamond from "../../public/half-diamond.jpg";
+import titleWithShadow from "../../public/title-with-shadow.svg";
+import { Image } from "astro:assets";
+---
+
+<div class="relative mt-16 py-32">
+  <div class="absolute -top-24 md:left-20 md:top-1/4 hidden md:block">
+    <Image src={halfDiamond} alt="Ethereum" />
+  </div>
+  <div class="absolute right-0 top-0 hidden md:block">
+    <Image src={diamond} alt="Ethereum" />
+  </div>
+  <div
+    class="relative z-10 flex flex-col items-center px-2 text-center md:px-0 md:mt-24"
+  >
+    <Image src={titleWithShadow} alt="Title With Shadow" class="my-5 md:my-0" />
+
+    <p class="mt-2 text-center font-poppins text-[#445678] md:hidden">
+      Fountain unlocks Web3's power with non-custodial, smart contract
+      innovation. Experience freedom and security like never before.
+    </p>
+    <p class="mb-1 mt-2 hidden font-poppins text-[#445678] md:block">
+      Fountain unlocks Web3's power with non-custodial, smart contract
+    </p>
+    <p class="hidden font-poppins text-[#445678] md:block">
+      innovation. Experience freedom and security like never before.
+    </p>
+  </div>
+  <div class="mt-10 flex w-full items-center justify-center">
+    <GetAccessButton />
+  </div>
+</div>

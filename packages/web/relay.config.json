@@ -1,0 +1,9 @@
+{
+  "schema": "src/gql/relay/generated/schema.graphql",
+  "src": "src",
+  "language": "typescript",
+  "artifactDirectory": "src/gql/relay/generated/artifacts",
+  "exclude": ["**/node_modules/**", "**/generated/**"],
+  "noFutureProofEnums": true,
+  "eagerEsModules": true
+}

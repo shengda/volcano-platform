@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import druidVentureLogo from "../../public/druid-ventures-logo.svg";
+import foundationCapitalLogo from "../../public/foundation-capital-logo.png";
+import ngcLogo from "../../public/ngc-logo.svg";
+import shimaLogo from "../../public/shima-capital-logo.png";
+import uobLogo from "../../public/uob-logo.svg";
+import primalLogo from "../../public/primal-logo.png";
+---
+
+<div
+  class="relative z-10 flex w-full justify-center  gap-5 overflow-x-scroll bg-white "
+>
+<div class="w-10/12 items-center justify-between flex px-4 py-10 lg:overflow-x-hidden lg:px-10">
+  <Image src={druidVentureLogo} alt="Druid" />
+  <Image src={ngcLogo} alt="Loqo" />
+
+  <Image
+    src={foundationCapitalLogo}
+    alt="Logo"
+    class="h-[60px] w-[120px] object-contain"
+  />
+  <Image src={uobLogo} alt="UOB" />
+  <Image src={primalLogo} alt="Primal" class="h-[60px] w-[120px] object-contain" />
+
+  </div>
+</div>

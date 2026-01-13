@@ -1,0 +1,12 @@
+---
+export interface Props {
+  icon: string;
+  class?: string;
+}
+
+const { icon } = Astro.props as Props;
+
+const { default: svg } = await import(`/src/../public/${icon}.svg?raw`);
+---
+
+<Fragment set:html={svg} />

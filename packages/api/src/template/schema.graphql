@@ -1,0 +1,38 @@
+scalar TemplateId
+
+extend type Query {
+  templates(organizationId: OrganizationId!): [Template!]!
+  template(input: GetTemplateInput!): Template!
+}
+
+extend type Mutation {
+  createTemplate(input: CreateTemplateInput!): Template!
+}
+
+type Template {
+  id: TemplateId!
+  chainId: ChainId!
+  to: Address!
+  value: String!
+  data: String!
+  operation: Operation!
+  createdBy: User!
+  createdAt: DateTime!
+  organizationId: OrganizationId!
+  name: String!
+}
+
+input GetTemplateInput {
+  templateId: TemplateId!
+  organizationId: OrganizationId!
+}
+
+input CreateTemplateInput {
+  chainId: ChainId!
+  to: Address!
+  value: String!
+  data: String!
+  operation: Operation!
+  organizationId: OrganizationId!
+  name: String!
+}

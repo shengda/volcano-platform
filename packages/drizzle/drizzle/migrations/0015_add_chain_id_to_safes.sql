@@ -1,0 +1,1 @@
+ALTER TABLE "safes" ADD COLUMN "chain_id" bigint;

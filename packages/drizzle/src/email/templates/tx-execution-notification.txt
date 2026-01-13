@@ -1,0 +1,3 @@
+Transaction Executed
+An automated transaction was executed on {{ timestampText }}.
+To view details about this transaction, navigate to this link: {{ automationUrl }}

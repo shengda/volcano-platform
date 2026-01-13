@@ -1,0 +1,88 @@
+{
+  "mainnet": {
+    "AutomationManager": {
+      "address": "0xbb305469c6A6267Ca517D1303f95b590C9d441d2",
+      "startBlock": 20363267
+    },
+    "AllowlistPolicy": {
+
+    },
+    "PolicyManager": {
+      "address": "0x18b7eE93566108168564f327d0A50557EC1DF775",
+      "startBlock": 20363172
+    },
+    "SpendingLimitPolicy": {
+      "address": "0xF6798370A912c666F9Fff7aD1814388C93FA320e",
+      "startBlock": 20363173
+    },
+    "SwapLimitPolicy": {
+
+    }
+  },
+  "sepolia": {
+    "AutomationManager": {
+      "address": "0x0374688feAcDCE2487EEb95780435A906B2146B5",
+      "startBlock": 6703369
+    },
+    "AllowlistPolicy": {
+      "address": "0xa39d0A1825F1c2CC47932EEB67AF6b74Da75245A",
+      "startBlock": 6719128
+    },
+    "PolicyManager": {
+      "address": "0xf967Cc9533c628b5eFb05Ea470f750270D80192c",
+      "startBlock": 6719126
+    },
+    "SpendingLimitPolicy": {
+      "address": "0x749f61B99c041CEb9Eee0318E70409b23233A309",
+      "startBlock": 6640235
+    },
+    "SwapLimitPolicy": {
+      "address": "0x92D8630D29176A996A5559b17e2931364c7f7b0d",
+      "startBlock": 6721782
+    }
+  },
+  "base": {
+    "AutomationManager": {
+      "address": "0x1E636764184e1a092CB1Aa15466a93215c3bDccf",
+      "startBlock": 19667043
+    },
+    "AllowlistPolicy": {
+      "address": "0xeE6dA64E964b3355E22436dec88F1df8fc9bf71e",
+      "startBlock": 19619715
+    },
+    "PolicyManager": {
+      "address": "0x8Ee65d38D49D6cDDd8040a1951Ad1fD6Bbe73A38",
+      "startBlock": 19619683
+    },
+    "SpendingLimitPolicy": {
+      "address": "0x24e1f154Ab6B6102569186534043408fa63d6f15",
+      "startBlock": 19619697
+    },
+    "SwapLimitPolicy": {
+      "address": "0xf294B05aFa8cF1962ab7a41b2f0849Ac50F7308d",
+      "startBlock": 19619788
+    }
+  },
+  "arbitrum-one": {
+    "AutomationManager": {
+      "address": "0xA5c01bD8153fF8D960A6fd3D7f3E2530d69067C7",
+      "startBlock": 264466933
+    },
+    "AllowlistPolicy": {
+      "address": "0x7B4423Ba0adf6B52F1e5E8f1766718f4A9253830",
+      "startBlock": 264466927
+    },
+    "PolicyManager": {
+      "address": "0xC1636129080F6e10E4fcE51EcA401a29b0C249Ce",
+      "startBlock": 264466915
+    },
+    "SpendingLimitPolicy": {
+      "address": "0xf8C776b73c182282Ff0602815D8113BB532B7F5E",
+      "startBlock": 264466921
+    },
+    "SwapLimitPolicy": {
+      "address": "0xC022470a226CbE685684f251881be00723e3a2d4",
+      "startBlock": 264466961
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "address": "0x1aD7A1B1d7D31984a2aff1EC5164a7105302a5Fe",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_maxGasPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "checkGasPriceTrigger",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "_triggerArgs",
+          "type": "bytes"
+        }
+      ],
+      "name": "validate",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xa23e40744d44dd7bce25f3f1b6d75ac63d0cc81ad98f23feff21f75bae06f3a1",
+  "receipt": {
+    "to": null,
+    "from": "0xAB0D1bCE3d43f65d09819f2e4A0E50fe1D5fa850",
+    "contractAddress": "0x1aD7A1B1d7D31984a2aff1EC5164a7105302a5Fe",
+    "transactionIndex": 38,
+    "gasUsed": "159641",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x5a31e1717c17b864fb38c0b42e60e457fdf1e2253827825d5b621a9f86e08585",
+    "transactionHash": "0xa23e40744d44dd7bce25f3f1b6d75ac63d0cc81ad98f23feff21f75bae06f3a1",
+    "logs": [],
+    "blockNumber": 6573243,
+    "cumulativeGasUsed": "8632437",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "c2a027edddabec6c1bc21c662e933fe0",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_maxGasPrice\",\"type\":\"uint256\"}],\"name\":\"checkGasPriceTrigger\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"_triggerArgs\",\"type\":\"bytes\"}],\"name\":\"validate\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/automations/resolvers/GasPriceTriggerResolver.sol\":\"GasPriceTriggerResolver\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":50000},\"remappings\":[]},\"sources\":{\"contracts/automations/resolvers/GasPriceTriggerResolver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.0;\\n\\nimport {ITriggerResolver} from \\\"../../interfaces/ITriggerResolver.sol\\\";\\n\\ncontract GasPriceTriggerResolver is ITriggerResolver {\\n  function validate(\\n    bytes calldata _triggerArgs\\n  ) external view override returns (bool) {\\n    uint256 maxGasPrice = abi.decode(_triggerArgs, (uint256));\\n    return this.checkGasPriceTrigger(maxGasPrice);\\n  }\\n\\n  function checkGasPriceTrigger(\\n    uint256 _maxGasPrice\\n  ) public view returns (bool) {\\n    return block.basefee <= _maxGasPrice;\\n  }\\n}\\n\",\"keccak256\":\"0xae57f29dc999c6e9d27078e1e3ed8e51e4beb0b1a9c38bb7722239466044e8ae\",\"license\":\"MIT\"},\"contracts/interfaces/ITriggerResolver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.19;\\n\\ninterface ITriggerResolver {\\n  /**\\n   * @notice Defines the conditions to trigger the execution of an automation\\n   * @param triggerArgs Data proving arguments for the trigger\\n   * @return True if the conditions are met for execution\\n   */\\n  function validate(bytes calldata triggerArgs) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x92a3cc92ec9fa5daa8f20ccd924d37ba76c3463e0f2dc7c2375222f49be4433c\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b506101ee806100206000396000f3fe608060405234801561001057600080fd5b50600436106100365760003560e01c80633a0cb6801461003b578063c16e50ef14610063575b600080fd5b61004f610049366004610104565b48111590565b604051901515815260200160405180910390f35b61004f61007136600461011d565b60008061008083850185610104565b6040517f3a0cb680000000000000000000000000000000000000000000000000000000008152600481018290529091503090633a0cb68090602401602060405180830381865afa1580156100d8573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906100fc919061018f565b949350505050565b60006020828403121561011657600080fd5b5035919050565b6000806020838503121561013057600080fd5b823567ffffffffffffffff8082111561014857600080fd5b818501915085601f83011261015c57600080fd5b81358181111561016b57600080fd5b86602082850101111561017d57600080fd5b60209290920196919550909350505050565b6000602082840312156101a157600080fd5b815180151581146101b157600080fd5b939250505056fea26469706673582212209d8afca30b900fe164305bed38cc6d900f71399a4f114672333fd8ee65c82a7d64736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100365760003560e01c80633a0cb6801461003b578063c16e50ef14610063575b600080fd5b61004f610049366004610104565b48111590565b604051901515815260200160405180910390f35b61004f61007136600461011d565b60008061008083850185610104565b6040517f3a0cb680000000000000000000000000000000000000000000000000000000008152600481018290529091503090633a0cb68090602401602060405180830381865afa1580156100d8573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906100fc919061018f565b949350505050565b60006020828403121561011657600080fd5b5035919050565b6000806020838503121561013057600080fd5b823567ffffffffffffffff8082111561014857600080fd5b818501915085601f83011261015c57600080fd5b81358181111561016b57600080fd5b86602082850101111561017d57600080fd5b60209290920196919550909350505050565b6000602082840312156101a157600080fd5b815180151581146101b157600080fd5b939250505056fea26469706673582212209d8afca30b900fe164305bed38cc6d900f71399a4f114672333fd8ee65c82a7d64736f6c63430008140033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

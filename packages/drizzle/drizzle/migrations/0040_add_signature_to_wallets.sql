@@ -1,0 +1,1 @@
+ALTER TABLE "wallets" ADD COLUMN "signature" varchar(96);

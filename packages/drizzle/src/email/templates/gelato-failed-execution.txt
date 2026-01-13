@@ -1,0 +1,3 @@
+Automation Execution Failed
+{{ body }}
+View automation

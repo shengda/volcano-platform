@@ -1,0 +1,42 @@
+tasks:
+  # Local tasks
+  dev:
+    deps:
+      - tailwind
+    command: pnpm astro dev
+    local: true
+
+  tailwindwatch:
+    command: pnpm tailwindcss -i src/main.css -o public/bundle.css --watch
+    local: true
+
+  # Deployment commands (done manually, locally)
+  deploy:
+    deps:
+      - build
+    command: pnpm firebase deploy --only hosting
+    local: true
+
+  # CI tasks
+  tailwind:
+    command: pnpm tailwindcss -i src/main.css -o public/bundle.css
+    inputs:
+      - src/**/*.astro
+      - src/main.css
+    outputs:
+      - public/bundle.css
+
+  build:
+    deps:
+      - check
+      - tailwind
+    command: pnpm astro build
+    inputs:
+      - src/**
+    outputs:
+      - dist/**
+
+  check:
+    command: pnpm astro check
+    inputs:
+      - src/**

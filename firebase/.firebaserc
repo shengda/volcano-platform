@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "fountain-platform",
+    "dev": "dev-fountain-platform"
+  },
+  "targets": {},
+  "etags": {},
+  "dataconnectEmulatorConfig": {}
+}

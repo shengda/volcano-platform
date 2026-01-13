@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import logoFountain from "../../public/logo-icon.svg";
+import linkedinLogo from "../../public/linkedin-icon.svg";
+import xIcon from "../../public/x-icon.svg";
+
+const year = new Date().getFullYear();
+---
+
+<div
+  class="w-full py-8 pt-20"
+  style={{
+    background:
+      "linear-gradient(180deg, rgba(242, 247, 255, 0) 11.31%, #F2F7FF 51.76%, #DAE8FF 100%)",
+  }}
+>
+  <div class="flex w-full items-center justify-center">
+    <Image src={logoFountain} alt="Fountain" />
+  </div>
+  <div class="mt-16 flex items-center justify-between px-4 md:px-20">
+    <div class="flex items-center gap-2">
+      <a href="https://www.linkedin.com/company/joinfountain" target="_blank">
+        <div class="rounded-md bg-white p-2">
+          <Image src={linkedinLogo} alt="Fountain" />
+        </div>
+      </a>
+      <a href="mailto:m@fountainplatform.com" target="_blank">
+        <div class="rounded-md bg-white p-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"
+            ></path>
+          </svg>
+        </div>
+      </a>
+      <a href="https://twitter.com/joinfountain" target="_blank">
+        <div class="rounded-md bg-white p-2">
+          <Image src={xIcon} alt="X" />
+        </div>
+      </a>
+    </div>
+    <p class="font-poppins text-sm text-[#445678]">
+      ©{year} Fountain Platform
+    </p>
+  </div>
+</div>

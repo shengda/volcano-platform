@@ -1,0 +1,53 @@
+scalar OrganizationId
+
+extend type Query {
+  organization(id: OrganizationId!): Organization!
+  userOrganizations: [Organization!]!
+  member(organizationId: OrganizationId!, userId: UserId!): Member!
+}
+
+extend type Mutation {
+  createOrganization(name: String!): Organization!
+  updateOrganization(input: UpdateOrganizationInput!): OrganizationId!
+  updateMemberRole(input: UpdateMemberRoleInput!): UserId!
+  deactivateMember(input: UpdateMemberStatusInput!): UserId!
+  activateMember(input: UpdateMemberStatusInput!): UserId!
+}
+
+type Organization {
+  id: OrganizationId!
+  name: String!
+  members: [Member!]
+  createdAt: DateTime!
+  wallets(addresses: [Address!]): [Wallet]
+  safes(chainId: ChainId, includeHidden: Boolean): [Safe!]
+  users(emails: [Email!]): [User]
+}
+
+enum MemberStatus {
+  ACTIVE
+  DEACTIVATED
+}
+
+type Member {
+  role: Role!
+  user: User!
+  joinedAt: DateTime!
+  status: MemberStatus!
+}
+
+input UpdateOrganizationInput {
+  name: String!
+  orgId: OrganizationId!
+}
+
+input UpdateMemberRoleInput {
+  roleId: RoleType!
+  organizationId: OrganizationId!
+  userId: UserId!
+}
+
+input UpdateMemberStatusInput {
+  userId: UserId!
+  organizationId: OrganizationId!
+}

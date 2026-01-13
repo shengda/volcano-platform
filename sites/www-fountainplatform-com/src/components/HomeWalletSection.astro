@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import gnosisIcon from "../../public/gnosis-icon.svg";
+import metamaskIcon from "../../public/metamask-icon.svg";
+import coinbaseIcon from "../../public/coinbase-icon.svg";
+import walletConnectIcon from "../../public/walletConnect-icon.svg";
+import ethOrgIcon from "../../public/ethOrg-icon.svg";
+import ledgerIcon from "../../public/ledger-icon.svg";
+---
+
+<div
+  class="relative mt-32 flex w-full items-center justify-center py-16 text-center"
+  style={{
+    background:
+      "radial-gradient(50% 50% at 50% 50%, #C7DCFF 0%, #F2F7FF 63.5%, rgba(242, 247, 255, 0) 100%)",
+  }}
+>
+  <div class="absolute -top-10 left-56">
+    <Image src={gnosisIcon} alt="Gnosis" class="h-[75px] w-[75px]" />
+  </div>
+  <div class="absolute -top-[40%] left-44 md:left-20 md:top-[45%]">
+    <Image src={metamaskIcon} alt="Metamask" class="h-[60px] w-[60px]" />
+  </div>
+  <div class="absolute -bottom-10 left-60">
+    <Image src={coinbaseIcon} alt="coinbase" class="h-[75px] w-[75px]" />
+  </div>
+  <p
+    class="w-full px-2 text-center font-kanit text-[32px] text-[#2E3A4E] md:w-1/2 md:px-0 md:text-[40px]"
+  >
+    Unleashing Web3's potential with non-custodial, smart contract-driven
+    innovation.
+  </p>
+  <div class="absolute -top-10 right-56">
+    <Image
+      src={walletConnectIcon}
+      alt="walletConnect"
+      class="h-[75px] w-[75px]"
+    />
+  </div>
+  <div class="absolute bottom-[45%] right-20 hidden md:top-[45%] md:block">
+    <Image src={ethOrgIcon} alt="EthOrg" class="h-[70px] w-[70px]" />
+  </div>
+  <div class="absolute -bottom-10 right-60">
+    <Image src={ledgerIcon} alt="ledger" class="h-[75px] w-[75px]" />
+  </div>
+</div>

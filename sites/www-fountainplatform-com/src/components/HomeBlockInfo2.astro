@@ -1,0 +1,111 @@
+---
+import Card from "./Card.astro";
+import ShieldCheckIcon from "astro-heroicons/solid/ShieldCheck.astro";
+import ViewColumnsIcon from "astro-heroicons/solid/ViewColumns.astro";
+import Squares2X2Icon from "astro-heroicons/solid/Squares2X2.astro";
+import allowListImage from "../../public/allowlist.png";
+import spendingImage from "../../public/spending-limit.png";
+import groupAddressAll from "../../public/group-address-all-type.png";
+import groupAddressInternal from "../../public/group-address-internal.png";
+import groupAddressExternal from "../../public/group-address-external.png";
+import CardWithBgPattern from "./CardWithBgPattern.astro";
+---
+
+<div class="w-full px-4 py-10 md:px-28 md:py-16">
+  <div
+    class="mb-14 flex w-full flex-col gap-9 text-center md:flex-row md:text-start"
+  >
+    <div class="w-full md:w-1/2">
+      <p class="mb-2 font-kanit text-[20px] leading-none text-[#0083F9]">
+        Policy Center
+      </p>
+
+      <p class="font-kanit text-[40px] font-[600] leading-[44px] md:hidden">
+        Centralize Control and Ensure Compliance
+      </p>
+      <div class="hidden md:block">
+        <p class="font-kanit text-[40px] font-[600] leading-[44px]">
+          Centralize Control and
+        </p>
+        <p class="font-kanit text-[40px] font-[600] leading-[44px]">
+          Ensure Compliance
+        </p>
+      </div>
+    </div>
+    <p class="w-full font-poppins leading-[26px] text-[#445678] md:w-1/2">
+      Fountain integrates with custody solutions of your choice and enables you
+      to enforce permission mechanisms that are tailored to on-chain actions.
+      From establishing rules for address groups to limiting interactions to a
+      specific functions of a smart contract, Fountain offers robust features to
+      enforce policies effectively.
+    </p>
+  </div>
+  <div class="flex w-full flex-col gap-9 md:flex-row">
+    <Card className="h-max w-full md:w-1/2">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F7FF]"
+        >
+          <ShieldCheckIcon class="h-[18px] w-[18px] text-[#0083F9]" />
+        </div>
+        <p class="font-kanit text-[20px] text-[#070E12]">Allow List</p>
+      </div>
+      <p class="my-2 mb-3 font-poppins text-[#7D8DAC]">
+        Organizations can maintain a curated list of approved vendors and
+        payment recipients, minimizing the risk of unauthorized transactions and
+        ensuring compliance with procurement policies.
+      </p>
+      <img src={allowListImage.src} alt="Allow List" />
+    </Card>
+    <Card className="h-max w-full   md:w-1/2">
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F7FF]"
+        >
+          <ViewColumnsIcon class="h-[18px] w-[18px] text-[#0083F9]" />
+        </div>
+        <p class="font-kanit text-[20px] text-[#070E12]">Spending Limit</p>
+      </div>
+      <p class="my-2 mb-3 font-poppins leading-[26px] text-[#7D8DAC]">
+        Administrators can set and enforce spending limits, empowering financial
+        discipline while allowing necessary purchases within predefined
+        constraints.
+      </p>
+      <img src={spendingImage.src} alt="Spending Limit" />
+    </Card>
+  </div>
+  <Card className="mt-3">
+    <div class="flex items-center gap-2">
+      <div
+        class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2F7FF]"
+      >
+        <Squares2X2Icon class="h-[18px] w-[18px] text-[#0083F9]" />
+      </div>
+      <p class="font-kanit text-[20px] text-[#070E12]">Group Address</p>
+    </div>
+    <p class="my-2 mb-3 font-poppins text-[#7D8DAC]">
+      Facilitates the organization and management of addresses, particularly in
+      large organizations with complex structures, streamlining communication,
+      billing, and shipping processes.
+    </p>
+    <CardWithBgPattern>
+      <div class="flex w-full flex-col gap-3 md:flex-row md:justify-between">
+        <img
+          src={groupAddressAll.src}
+          alt="Group Address All Type"
+          class="h-full w-full md:w-[32%]"
+        />
+        <img
+          src={groupAddressInternal.src}
+          alt="Group Address Internal"
+          class="h-full w-full md:w-[32%]"
+        />
+        <img
+          src={groupAddressExternal.src}
+          alt="Group Address External"
+          class="h-full w-full md:w-[32%]"
+        />
+      </div>
+    </CardWithBgPattern>
+  </Card>
+</div>

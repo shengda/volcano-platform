@@ -1,0 +1,94 @@
+---
+import { twMerge } from "tailwind-merge";
+import Card from "./Card.astro";
+import UserIcon from "astro-heroicons/solid/User.astro";
+import UserGroupIcon from "astro-heroicons/solid/UserGroup.astro";
+import RectangleGroupIcon from "astro-heroicons/solid/RectangleGroup.astro";
+---
+
+<Card>
+  <div class="flex w-full items-center gap-2 rounded-md bg-gray-50 p-2">
+    <div class="w-1/3 font-[500] text-gray-500">
+      <p class="text-[14px]">Rule Type</p>
+    </div>
+    <div
+      class="w-2/3 border border-y-[0] border-r-[0] border-solid border-gray-200 pl-2 font-[500] text-gray-500"
+    >
+      <p class="text-[14px]">Rules</p>
+    </div>
+  </div>
+  <div class="flex w-full gap-2 p-2 pt-0">
+    <div class="w-1/3 font-[500] text-[#202836]">
+      <p class="mt-5 text-[14px]">Allow List</p>
+    </div>
+    <div
+      class="w-2/3 overflow-x-scroll border border-y-[0] border-r-[0] border-solid border-gray-200 p-2 font-[500] md:overflow-x-hidden"
+    >
+      <div
+        class="mb-2 flex w-max items-center justify-between rounded-xl bg-[#F1F5F9] px-2 py-1"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <UserIcon class="h-3.5 w-3.5 text-[#445678]" />
+            <p class="text-sm font-[500] text-[#2E3A4E]">John’s Wallet</p>
+          </div>
+          <span class="text-sm font-[500] text-[#7D8DAC]">|</span>
+          <p class="text-sm font-[500] text-[#7D8DAC]">0x4FDB...fa34</p>
+        </div>
+      </div>
+
+      <div
+        class="mb-2 flex w-max items-center justify-between rounded-xl bg-[#F1F5F9] px-2 py-1"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <UserGroupIcon class="h-3.5 w-3.5 text-[#445678]" />
+            <div class={twMerge("h-2.5 rounded-2xl bg-[#B3BDD1]", "w-[96px]")}>
+            </div>
+          </div>
+          <span class="text-sm font-[500] text-[#7D8DAC]">|</span>
+          <div class="h-2.5 w-[104px] rounded-2xl bg-[#D4DCEC]"></div>
+        </div>
+      </div>
+      <div
+        class="mb-2 flex w-max items-center justify-between rounded-xl bg-[#F1F5F9] px-2 py-1"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <RectangleGroupIcon class="h-3.5 w-3.5 text-[#445678]" />
+            <div class={twMerge("h-2.5 rounded-2xl bg-[#B3BDD1]", "w-[64px]")}>
+            </div>
+          </div>
+          <span class="text-sm font-[500] text-[#7D8DAC]">|</span>
+          <div class="h-2.5 w-[104px] rounded-2xl bg-[#D4DCEC]"></div>
+        </div>
+      </div>
+      <div
+        class="mb-2 flex w-max items-center justify-between rounded-xl bg-[#F1F5F9] px-2 py-1"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <UserIcon class="h-3.5 w-3.5 text-[#445678]" />,
+            <div class={twMerge("h-2.5 rounded-2xl bg-[#B3BDD1]", "w-[56px]")}>
+            </div>
+          </div>
+          <span class="text-sm font-[500] text-[#7D8DAC]">|</span>
+          <div class="h-2.5 w-[104px] rounded-2xl bg-[#D4DCEC]"></div>
+        </div>
+      </div>
+      <div
+        class="mb-2 flex w-max items-center justify-between rounded-xl bg-[#F1F5F9] px-2 py-1"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <UserIcon class="h-3.5 w-3.5 text-[#445678]" />,
+            <div class={twMerge("h-2.5 rounded-2xl bg-[#B3BDD1]", "w-[97px]")}>
+            </div>
+          </div>
+          <span class="text-sm font-[500] text-[#7D8DAC]">|</span>
+          <div class="h-2.5 w-[104px] rounded-2xl bg-[#D4DCEC]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Card>

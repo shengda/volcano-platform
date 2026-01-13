@@ -1,0 +1,132 @@
+scalar SafeId
+
+extend type Query {
+  safe(input: SafeQueryInput!): Safe
+  safes(
+    organizationId: OrganizationId!
+    chainId: ChainId
+    includeHidden: Boolean
+  ): [Safe!]!
+}
+
+extend type Mutation {
+  importSafe(input: ImportSafeInput!): Safe!
+  updateSafe(input: UpdateSafeInput!): SafeId!
+}
+
+input SafeQueryInput {
+  """
+  Either a safeId or both safeAddress and chainId must be provided.
+  """
+  safeId: SafeId
+  safeAddress: Address
+  chainId: ChainId
+
+  """
+  By default we throw if the Safe is not found.
+  """
+  throwIfNotFound: Boolean
+}
+
+input ImportSafeInput {
+  """
+  The internal Fountain ID for the organization the Safe should be in.
+  """
+  organizationId: OrganizationId!
+
+  """
+  A name for the Safe to create.
+  """
+  name: String!
+
+  """
+  The address of the existing deployed SAFE.
+  """
+  address: Address!
+
+  """
+  The Chain ID of the existing deployed safe.
+  """
+  chainId: ChainId!
+}
+
+enum SafeState {
+  ACTIVE
+  HIDDEN
+}
+
+type Safe {
+  """
+  The internal Fountain ID for this Safe.
+  """
+  safeId: SafeId!
+
+  """
+  The internal Fountain ID of the Organization the safe belongs to.
+  """
+  organizationId: OrganizationId!
+
+  """
+  The name of the Safe.
+  """
+  name: String!
+
+  """
+  The state of the Safe.
+  """
+  state: SafeState!
+
+  """
+  The address of the deployed SAFE contract.
+  Currently just assumes the Sepolia testnet.
+  """
+  safeAddress: Address!
+
+  """
+  The ID of the blockchain that this safe is deployed on.
+  """
+  chainId: ChainId!
+
+  """
+  The number of owner approvals required to execute a safe transaction.
+  """
+  approvalThreshold: Int!
+
+  """
+  The current on chain nonce for the Safe.
+  """
+  currentNonce: Int!
+
+  """
+  The recommended nonce for the next safe transaction based on pending transactions.
+  """
+  recommendedNonce: Int!
+
+  """
+  The wallet addresses that are assigned as owners.
+  These are the addresses that can update and approve policies.
+  Owners share a queue and can initiate any safe transaction.
+  """
+  ownerAddresses: [String!]!
+
+  """
+  The wallet addresses that are assigned as delegates.
+  """
+  delegateAddresses: [String!]!
+
+  """
+  A set of rules that define the policy for the Safe.
+  """
+  policy: [PolicyRules!]!
+
+  """
+  Current balances of the Safe.
+  """
+  balances: [Balance!]!
+}
+
+input UpdateSafeInput {
+  name: String
+  state: SafeState
+  safeId: SafeId!
+}

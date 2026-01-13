@@ -1,0 +1,23 @@
+VERSION 0.7
+
+dist:
+  FROM ../../+base
+  COPY  (../../+build/app --package="rest") /app
+  WORKDIR /app/packages/rest
+  ENV NODE_ENV=production
+  ENV NODE_OPTIONS="-r ts-node/register/transpile-only"
+  CMD ["node", "src/server.ts"]
+  ARG GITHUB_SHA
+  SAVE IMAGE --push \
+    us-docker.pkg.dev/dev-fountain-platform/internal/rest-api:$GITHUB_SHA
+
+dist-prod:
+  FROM ../../+base
+  COPY  (../../+build/app --package="rest") /app
+  WORKDIR /app/packages/rest
+  ENV NODE_ENV=production
+  ENV NODE_OPTIONS="-r ts-node/register/transpile-only"
+  CMD ["node", "src/server.ts"]
+  ARG GITHUB_SHA
+  SAVE IMAGE --push \
+    us-docker.pkg.dev/fountain-platform/internal/rest-api:$GITHUB_SHA

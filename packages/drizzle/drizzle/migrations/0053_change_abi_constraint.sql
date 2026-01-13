@@ -1,0 +1,2 @@
+ALTER TABLE "custom_abis" DROP CONSTRAINT "custom_abis_contract_address_organization_id_unique";--> statement-breakpoint
+ALTER TABLE "custom_abis" ADD CONSTRAINT "custom_abis_contract_address_organization_id_chain_id_unique" UNIQUE("contract_address","organization_id","chain_id");

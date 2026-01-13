@@ -1,0 +1,201 @@
+---
+import Card from "./Card.astro";
+import monkeyProfilePic from "../../public/monkey-profile-pic.png";
+import monkeyProfilePic2 from "../../public/monkey-profile-pic.webp";
+import userProfilePic2 from "../../public/user-profile-pic-2.png";
+import userProfilePic1 from "../../public/user-profile-pic-nft.png";
+import RectangleGroupIcon from "astro-heroicons/solid/RectangleGroup.astro";
+import UserIcon from "astro-heroicons/solid/User.astro";
+import BookOpenIcon from "astro-heroicons/solid/BookOpen.astro";
+import BookmarkSquareIcon from "astro-heroicons/solid/BookmarkSquare.astro";
+import { Image } from "astro:assets";
+
+type Props = {
+  type: "internal" | "external" | "all";
+};
+
+const { type } = Astro.props as Props;
+---
+
+{
+  type === "all" ? (
+    <Card>
+      <div class="flex w-full items-center justify-between border-b pb-4">
+        <div>
+          <p class="mb-1 text-[14px] font-[500] text-[#202836]">AlphaWolf</p>
+          <div class="h-2.5 w-[65px] rounded-2xl bg-[#E8EDF4]" />
+        </div>
+        <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+          <RectangleGroupIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+          <p class="text-[13px] font-[500] text-[#202836]">All Type</p>
+        </div>
+      </div>
+      <div class="w-full overflow-x-scroll md:overflow-x-hidden">
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <p class="text-[13px] font-[500] text-[#202836]">John’s Wallet</p>
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={monkeyProfilePic}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[30px] rounded-2xl bg-[#D4DCEC] md:w-[124px]" />
+          </div>
+        </div>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={monkeyProfilePic2}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[70px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[72px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[72px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={userProfilePic1}
+                alt="Profile picture"
+                class="object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[87px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+        <div class="mt-2 flex items-center gap-2">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={userProfilePic2}
+                alt="Profile picture"
+                class="object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[90px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+      </div>
+    </Card>
+  ) : type === "external" ? (
+    <Card className="h-max">
+      <div class="flex w-full items-center justify-between border-b pb-4">
+        <div>
+          <p class="mb-1 text-[14px] font-[500] text-[#202836]">
+            Venture Group
+          </p>
+          <div class="h-2.5 w-[65px] rounded-2xl bg-[#E8EDF4]" />
+        </div>
+        <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+          <BookOpenIcon class="h-4 w-4 text-[#6C7EA0]" />
+          <p class="text-[13px] font-[500] text-[#202836]">External</p>
+        </div>
+      </div>
+      <div class="w-full overflow-x-scroll md:overflow-x-hidden">
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[69px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[92px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[72px] rounded-2xl bg-[#D4DCEC] md:w-[112px]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[79px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-2 text-[#202836]">
+            <UserIcon class="h-3.5 w-3.5 text-[#6C7EA0]" />
+            <div class="h-2.5 w-[72px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+      </div>
+    </Card>
+  ) : (
+    <Card className="h-max">
+      <div class="flex w-full items-center justify-between border-b pb-4">
+        <div>
+          <p class="mb-1 text-[14px] font-[500] text-[#202836]">
+            Trading Team
+          </p>
+          <div class="h-2.5 w-[65px] rounded-2xl bg-[#E8EDF4]" />
+        </div>
+        <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+          <BookmarkSquareIcon class="h-4 w-4 text-[#6C7EA0]" />
+          <p class="text-[13px] font-[500] text-[#202836]">Internal</p>
+        </div>
+      </div>
+      <div class="w-full overflow-x-scroll md:overflow-x-hidden">
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={monkeyProfilePic}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[100px] rounded-2xl bg-[#D4DCEC] md:w-[124px]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={userProfilePic1}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[60px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-4">
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={userProfilePic2}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[70px] rounded-2xl bg-[#D4DCEC]" />
+          </div>
+          <div class="flex w-max items-center gap-2 rounded-xl border border-[#E8EDF4] bg-[#F1F5F9] px-2 py-1 text-[#202836]">
+            <div class="h-5 w-5 overflow-hidden rounded-full object-cover">
+              <Image
+                src={monkeyProfilePic2}
+                alt="Profile picture"
+                class="h-[20px] object-cover"
+              />
+            </div>
+            <div class="h-2.5 w-[60px] rounded-2xl bg-[#D4DCEC] md:w-[112px]" />
+          </div>
+        </div>
+      </div>
+    </Card>
+  )
+}

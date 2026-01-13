@@ -1,0 +1,7 @@
+You are invited to join {{ organizationName }} on Fountain.
+{{ invitedByName }} ({{ invitedByEmail }}) has invited you to join Fountain with them, via their shared organization {{ organizationName }}
+
+Account information:
+Email: {{ toEmail }}
+
+If you are having any issues with your account, please don't hesitate to contact us by replying to this email. Thanks!

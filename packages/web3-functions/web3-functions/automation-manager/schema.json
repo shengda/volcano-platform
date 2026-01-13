@@ -1,0 +1,16 @@
+{
+  "web3FunctionVersion": "2.0.0",
+  "runtime": "js-1.0",
+  "memory": 128,
+  "timeout": 30,
+  "eventRetryInterval": 60,
+  "eventRetryTtl": 360,
+  "userArgs": {
+    "automationManager": "string",
+    "safe": "string",
+    "automationNonce": "number",
+    "transactionGenerator": "string",
+    "transactionArgs": "string",
+    "resolverTreeArgs": "string"
+  }
+}

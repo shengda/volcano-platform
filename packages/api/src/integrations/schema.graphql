@@ -1,0 +1,12 @@
+extend type Mutation {
+  initiateSlackAuth(code: String!): Status!
+}
+
+extend type Query {
+  verifySlackAuth(userId: UserId!): Status!
+}
+
+enum Status {
+  success
+  error
+}

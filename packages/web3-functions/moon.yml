@@ -1,0 +1,47 @@
+language: typescript
+type: library
+dependsOn:
+  - common
+  - solidity
+
+tasks:
+  # Build tasks
+  build:
+    deps:
+      - solidity:build
+    command: noop
+
+  # Check tasks
+  check:
+    deps:
+      - stylecheck
+      - typecheck
+    command: noop
+
+  typecheck:
+    deps:
+      - build
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .
+
+  # Test tasks
+  # TODO this is fucked fix it (runs the wrong tests and has no artifacts)
+  # hardhat:
+  #   deps:
+  #     - solidity:hardhat
+  #     - build
+  #   command: hardhat test
+
+  # Local tasks
+  clean:
+    command: hardhat clean
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true

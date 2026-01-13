@@ -1,0 +1,39 @@
+input DelegateProvideLiquidity {
+  token0: Address!
+  token1: Address!
+  chainId: ChainId!
+  mode: String
+  receiver: Address!
+}
+
+input GetPriceByReservesInput {
+  token0: Address!
+  token1: Address!
+  chainId: ChainId!
+  mode: String
+}
+
+input ChangePriceInput {
+  newPrice: Float!
+  token0: Address!
+  token1: Address!
+  chainId: ChainId!
+  mode: String
+}
+
+input SendSomeCoinInput {
+  token: Address!
+  receiver: Address!
+  chainId: ChainId!
+  mode: String
+  rawAmount: String! # not adjusted for decimals
+}
+
+extend type Query {
+  getPriceByReserves(input: GetPriceByReservesInput!): String!
+}
+extend type Mutation {
+  changePrice(input: ChangePriceInput!): Boolean!
+  delegateProvideLiquidity(input: DelegateProvideLiquidity!): Boolean!
+  sendSomeCoin(input: SendSomeCoinInput!): Boolean!
+}

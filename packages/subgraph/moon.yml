@@ -1,0 +1,17 @@
+language: typescript
+type: library
+dependsOn: []
+
+tasks:
+  # Build tasks
+  # Commenting out because in order for structs to work, build only works if you update the auto generated code
+  # for any struct, you have to make it NOT return a tuple, but instead return an ethereum.Value
+  # and then do `ethereum.encode(value)` so that it becomes a Bytes. Then in our UI we can decode that
+  # based on the struct its supposed to represent (abiCoder.decode([tuple(bytes, ...)[]], value))
+  # build:
+  #   deps:
+  #     - codegen
+  #   command: graph build
+
+  codegen:
+    command: graph codegen

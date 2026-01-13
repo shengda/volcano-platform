@@ -1,0 +1,94 @@
+{
+  "address": "0x63bf338064B053EA4082E494Ccc09e005f84642F",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "enum TriggerResolverLib.LogicType",
+              "name": "logicType",
+              "type": "uint8"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "resolver",
+                  "type": "address"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "resolverArgs",
+                  "type": "bytes"
+                }
+              ],
+              "internalType": "struct TriggerResolverLib.Operand",
+              "name": "operand",
+              "type": "tuple"
+            },
+            {
+              "internalType": "uint8[]",
+              "name": "childrenIndexes",
+              "type": "uint8[]"
+            }
+          ],
+          "internalType": "struct TriggerResolverLib.TriggerResolverNode[]",
+          "name": "triggerResolverTree",
+          "type": "tuple[]"
+        },
+        {
+          "internalType": "uint8",
+          "name": "indexAccess",
+          "type": "uint8"
+        }
+      ],
+      "name": "isValid",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x7433112e5962e9b787094ba499a61b77ee06b33eecb2ce72bbaf9dd2b7f44f92",
+  "receipt": {
+    "to": null,
+    "from": "0x2F0Fb47CCec623dcC125DEA7267dE8eC8Ef17565",
+    "contractAddress": "0x63bf338064B053EA4082E494Ccc09e005f84642F",
+    "transactionIndex": 18,
+    "gasUsed": "433183",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x22c0546b7e7e4c23e92fed9e0cdb5b3eaefbef7c67e17d3f6e1eae9ca16984ff",
+    "transactionHash": "0x7433112e5962e9b787094ba499a61b77ee06b33eecb2ce72bbaf9dd2b7f44f92",
+    "logs": [],
+    "blockNumber": 20973787,
+    "cumulativeGasUsed": "3601628",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "96ff9fe1d73cb04317b7534778ac6299",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"components\":[{\"internalType\":\"enum TriggerResolverLib.LogicType\",\"name\":\"logicType\",\"type\":\"uint8\"},{\"components\":[{\"internalType\":\"address\",\"name\":\"resolver\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"resolverArgs\",\"type\":\"bytes\"}],\"internalType\":\"struct TriggerResolverLib.Operand\",\"name\":\"operand\",\"type\":\"tuple\"},{\"internalType\":\"uint8[]\",\"name\":\"childrenIndexes\",\"type\":\"uint8[]\"}],\"internalType\":\"struct TriggerResolverLib.TriggerResolverNode[]\",\"name\":\"triggerResolverTree\",\"type\":\"tuple[]\"},{\"internalType\":\"uint8\",\"name\":\"indexAccess\",\"type\":\"uint8\"}],\"name\":\"isValid\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/test/ExposedTriggerResolverLib.sol\":\"ExposedTriggerResolverLib\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":50000},\"remappings\":[]},\"sources\":{\"contracts/interfaces/ITriggerResolver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.19;\\n\\ninterface ITriggerResolver {\\n  /**\\n   * @notice Defines the conditions to trigger the execution of an automation\\n   * @param triggerArgs Data proving arguments for the trigger\\n   * @return True if the conditions are met for execution\\n   */\\n  function validate(bytes calldata triggerArgs) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x92a3cc92ec9fa5daa8f20ccd924d37ba76c3463e0f2dc7c2375222f49be4433c\",\"license\":\"MIT\"},\"contracts/lib/TriggerResolverLib.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport {ITriggerResolver} from \\\"../interfaces/ITriggerResolver.sol\\\";\\n\\nlibrary TriggerResolverLib {\\n  enum Condition {\\n    LessThan,\\n    LessThanOrEqual,\\n    GreaterThan,\\n    GreaterThanOrEqual\\n  }\\n\\n  enum LogicType {\\n    AND,\\n    OR,\\n    OPERAND\\n  }\\n\\n  struct Operand {\\n    address resolver;\\n    bytes resolverArgs;\\n  }\\n\\n  struct TriggerResolverNode {\\n    LogicType logicType;\\n    Operand operand; // Used only if type is OPERAND\\n    uint8[] childrenIndexes; // indicies of child nodes in the tree. Due to solidity restrictions on recursive structs\\n  }\\n\\n  /**\\n   * @notice Recursively validates all conditions in a tree. The tree must be flatten as an array because Solidity does not support recursive struct.\\n   * Given a condition tree as follow:\\n   *\\n   *                         AND\\n   *   -----------------------|----------------------------\\n   *   |                      |                           |\\n   * Condition A              OR                          OR\\n   *                          |                           |\\n   *                   -------|-------              ------|------\\n   *                   |             |              |           |\\n   *              Condition B   Condition C    Condition D   Condition E\\n   *\\n   *\\n   * We must flatten the tree as an array of TriggerResolverNodes:\\n   * [\\n   *    { logicType: AND, childrenIndexes: [1, 2, 5] }, // (0)\\n   *    { ...condition A },                             // (1) <-- child of root(0)\\n   *    { logicType: OR, childrenIndexes: [3, 4] },     // (2) <-- child of root (0)\\n   *    { ...condition B },                             // (3)\\n   *    { ...condition C },                             // (4)\\n   *    { logicType: OR, childrenIndexes: [6, 7] },     // (5) <-- child of root (0)\\n   *    { ...condition D },                             // (6)\\n   *    { ...condition E }                              // (7)\\n   * ]\\n   * @dev Each call is a delegatecall, which executes in the context of the calling contract.\\n   * @param triggerResolverTree An array of TriggerResolverNodes that represents the tree of Trigger Resolvers to be validated.\\n   * @param indexAccess The index of the node to access in the tree\\n   */\\n  function _isValid(\\n    TriggerResolverNode[] calldata triggerResolverTree,\\n    uint8 indexAccess\\n  ) internal view returns (bool) {\\n    TriggerResolverNode memory node = triggerResolverTree[indexAccess];\\n    // Base case. Do the action\\n    if (node.logicType == LogicType.OPERAND) {\\n      return\\n        ITriggerResolver(node.operand.resolver).validate(\\n          node.operand.resolverArgs\\n        );\\n    } else if (node.logicType == LogicType.AND) {\\n      // For AND operations, if any child is false, return false immediately\\n      for (uint8 i = 0; i < node.childrenIndexes.length; ) {\\n        uint8 childrenAccessIndex = node.childrenIndexes[i];\\n        if (!_isValid(triggerResolverTree, childrenAccessIndex)) {\\n          return false; // Short-circuit AND\\n        }\\n        unchecked {\\n          ++i;\\n        }\\n      }\\n      return true; // All children are true\\n    } else {\\n      // For R operations, if any child is true we can return immediately\\n      for (uint8 i = 0; i < node.childrenIndexes.length; ) {\\n        uint8 childrenAccessIndex = node.childrenIndexes[i];\\n        if (_isValid(triggerResolverTree, childrenAccessIndex)) {\\n          return true; // Short-circuit AND\\n        }\\n        unchecked {\\n          ++i;\\n        }\\n      }\\n      return false; // All children are false\\n    }\\n  }\\n\\n  function _checkTriggerCondition(\\n    uint256 currentValue,\\n    uint256 threshold,\\n    Condition condition\\n  ) internal pure returns (bool) {\\n    if (condition == Condition.LessThan) {\\n      return currentValue < threshold;\\n    } else if (condition == Condition.LessThanOrEqual) {\\n      return currentValue <= threshold;\\n    } else if (condition == Condition.GreaterThan) {\\n      return currentValue > threshold;\\n    } else if (condition == Condition.GreaterThanOrEqual) {\\n      return currentValue >= threshold;\\n    }\\n\\n    revert(\\\"Unknown trigger condition\\\");\\n  }\\n}\\n\",\"keccak256\":\"0x629fbc38286fce14dae5b04e44098fb0caf940651001efa3d6e2923328bbf369\",\"license\":\"MIT\"},\"contracts/test/ExposedTriggerResolverLib.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.0;\\n\\nimport {TriggerResolverLib} from \\\"../lib/TriggerResolverLib.sol\\\";\\n\\ncontract ExposedTriggerResolverLib {\\n  function isValid(\\n    TriggerResolverLib.TriggerResolverNode[] calldata triggerResolverTree,\\n    uint8 indexAccess\\n  ) public view returns (bool) {\\n    return TriggerResolverLib._isValid(triggerResolverTree, indexAccess);\\n  }\\n}\\n\",\"keccak256\":\"0xc2d338b2c0d0df1a9a0a51cfcfc505a053c851df4aae74675c8da083441f667b\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x608060405234801561001057600080fd5b506106e6806100206000396000f3fe608060405234801561001057600080fd5b506004361061002b5760003560e01c80634a08792e14610030575b600080fd5b61004361003e366004610261565b610057565b604051901515815260200160405180910390f35b600061006484848461006e565b90505b9392505050565b60008084848460ff16818110610086576100866102e5565b90506020028101906100989190610314565b6100a1906104a3565b90506002815160028111156100b8576100b86105f3565b036101625760208082015180519101516040517fc16e50ef00000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff9092169163c16e50ef9161011991600401610622565b602060405180830381865afa158015610136573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061015a919061068e565b915050610067565b600081516002811115610177576101776105f3565b036101e35760005b8160400151518160ff1610156101d857600082604001518260ff16815181106101aa576101aa6102e5565b602002602001015190506101bf87878361006e565b6101cf5760009350505050610067565b5060010161017f565b506001915050610067565b60005b8160400151518160ff16101561024057600082604001518260ff1681518110610211576102116102e5565b6020026020010151905061022687878361006e565b156102375760019350505050610067565b506001016101e6565b506000915050610067565b803560ff8116811461025c57600080fd5b919050565b60008060006040848603121561027657600080fd5b833567ffffffffffffffff8082111561028e57600080fd5b818601915086601f8301126102a257600080fd5b8135818111156102b157600080fd5b8760208260051b85010111156102c657600080fd5b6020928301955093506102dc918601905061024b565b90509250925092565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052603260045260246000fd5b600082357fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa183360301811261034857600080fd5b9190910192915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b6040516060810167ffffffffffffffff811182821017156103a4576103a4610352565b60405290565b6040805190810167ffffffffffffffff811182821017156103a4576103a4610352565b604051601f82017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe016810167ffffffffffffffff8111828210171561041457610414610352565b604052919050565b600082601f83011261042d57600080fd5b8135602067ffffffffffffffff82111561044957610449610352565b8160051b6104588282016103cd565b928352848101820192828101908785111561047257600080fd5b83870192505b84831015610498576104898361024b565b82529183019190830190610478565b979650505050505050565b6000606082360312156104b557600080fd5b6104bd610381565b8235600381106104cc57600080fd5b815260208381013567ffffffffffffffff808211156104ea57600080fd5b8186019150604082360312156104ff57600080fd5b6105076103aa565b823573ffffffffffffffffffffffffffffffffffffffff8116811461052b57600080fd5b8152828401358281111561053e57600080fd5b929092019136601f84011261055257600080fd5b82358281111561056457610564610352565b610594857fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f840116016103cd565b81815236868387010111156105a857600080fd5b818686018783013760008683830101528086840152505080848601525060408601359250808311156105d957600080fd5b50506105e73682860161041c565b60408301525092915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052602160045260246000fd5b600060208083528351808285015260005b8181101561064f57858101830151858201604001528201610633565b5060006040828601015260407fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f8301168501019250505092915050565b6000602082840312156106a057600080fd5b8151801515811461006757600080fdfea26469706673582212208c5218ab9572609c8e1124eb894ec6d7dbf4181b6be2189af5e8905bb318173b64736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061002b5760003560e01c80634a08792e14610030575b600080fd5b61004361003e366004610261565b610057565b604051901515815260200160405180910390f35b600061006484848461006e565b90505b9392505050565b60008084848460ff16818110610086576100866102e5565b90506020028101906100989190610314565b6100a1906104a3565b90506002815160028111156100b8576100b86105f3565b036101625760208082015180519101516040517fc16e50ef00000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff9092169163c16e50ef9161011991600401610622565b602060405180830381865afa158015610136573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061015a919061068e565b915050610067565b600081516002811115610177576101776105f3565b036101e35760005b8160400151518160ff1610156101d857600082604001518260ff16815181106101aa576101aa6102e5565b602002602001015190506101bf87878361006e565b6101cf5760009350505050610067565b5060010161017f565b506001915050610067565b60005b8160400151518160ff16101561024057600082604001518260ff1681518110610211576102116102e5565b6020026020010151905061022687878361006e565b156102375760019350505050610067565b506001016101e6565b506000915050610067565b803560ff8116811461025c57600080fd5b919050565b60008060006040848603121561027657600080fd5b833567ffffffffffffffff8082111561028e57600080fd5b818601915086601f8301126102a257600080fd5b8135818111156102b157600080fd5b8760208260051b85010111156102c657600080fd5b6020928301955093506102dc918601905061024b565b90509250925092565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052603260045260246000fd5b600082357fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa183360301811261034857600080fd5b9190910192915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b6040516060810167ffffffffffffffff811182821017156103a4576103a4610352565b60405290565b6040805190810167ffffffffffffffff811182821017156103a4576103a4610352565b604051601f82017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe016810167ffffffffffffffff8111828210171561041457610414610352565b604052919050565b600082601f83011261042d57600080fd5b8135602067ffffffffffffffff82111561044957610449610352565b8160051b6104588282016103cd565b928352848101820192828101908785111561047257600080fd5b83870192505b84831015610498576104898361024b565b82529183019190830190610478565b979650505050505050565b6000606082360312156104b557600080fd5b6104bd610381565b8235600381106104cc57600080fd5b815260208381013567ffffffffffffffff808211156104ea57600080fd5b8186019150604082360312156104ff57600080fd5b6105076103aa565b823573ffffffffffffffffffffffffffffffffffffffff8116811461052b57600080fd5b8152828401358281111561053e57600080fd5b929092019136601f84011261055257600080fd5b82358281111561056457610564610352565b610594857fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f840116016103cd565b81815236868387010111156105a857600080fd5b818686018783013760008683830101528086840152505080848601525060408601359250808311156105d957600080fd5b50506105e73682860161041c565b60408301525092915050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052602160045260246000fd5b600060208083528351808285015260005b8181101561064f57858101830151858201604001528201610633565b5060006040828601015260407fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f8301168501019250505092915050565b6000602082840312156106a057600080fd5b8151801515811461006757600080fdfea26469706673582212208c5218ab9572609c8e1124eb894ec6d7dbf4181b6be2189af5e8905bb318173b64736f6c63430008140033",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

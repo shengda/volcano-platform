@@ -1,0 +1,55 @@
+language: typescript
+dependsOn:
+  - common
+  - protocol-sdk
+  - solidity
+
+tasks:
+  format:
+    command: prettier --write .
+    local: true
+
+  typewatch:
+    command: tsc --noEmit --watch
+    local: true
+
+  migrate:
+    command: pnpm ts-node src/database/migrate.ts
+    local: true
+
+  drizzlegen:
+    command: pnpm drizzle-kit generate:pg
+    local: true
+
+  depcruise:
+    command: depcruise src/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+
+  typecheck:
+    deps:
+      - build
+      - drizzle:typecheck
+      - protocol-sdk:typecheck
+      - common:typecheck
+      - solidity:typecheck
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .
+
+  # Build tasks
+  build:
+    deps:
+      - protocol-sdk:build
+    command: noop

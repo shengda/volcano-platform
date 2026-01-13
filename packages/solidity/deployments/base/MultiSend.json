@@ -1,0 +1,72 @@
+{
+  "address": "0x4aB6C5d25657923Eb4Df99015E24C36baA2481bE",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "transactions",
+          "type": "bytes"
+        }
+      ],
+      "name": "multiSend",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x12a50c6e1bcddadbcbbefd8691dc1982c856b1070c3dc413b29f92fdf2045c7c",
+  "receipt": {
+    "to": null,
+    "from": "0x68FF8c4B8B0e6Ae5892FA9BA8F918f340e75e1CC",
+    "contractAddress": "0x4aB6C5d25657923Eb4Df99015E24C36baA2481bE",
+    "transactionIndex": 80,
+    "gasUsed": "206644",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x50517a9ae88b9b1b1eea178d6c580e98d61e208b5be0ba339b796f5296f84524",
+    "transactionHash": "0x12a50c6e1bcddadbcbbefd8691dc1982c856b1070c3dc413b29f92fdf2045c7c",
+    "logs": [],
+    "blockNumber": 19619618,
+    "cumulativeGasUsed": "12455445",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "82ecb780f94023ecd8635db50b75b657",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"bytes\",\"name\":\"transactions\",\"type\":\"bytes\"}],\"name\":\"multiSend\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"}],\"devdoc\":{\"author\":\"Nick Dodson - <nick.dodson@consensys.net>Gon\\u00e7alo S\\u00e1 - <goncalo.sa@consensys.net>Stefan George - @Georgi87Richard Meissner - @rmeissner\",\"kind\":\"dev\",\"methods\":{\"multiSend(bytes)\":{\"details\":\"Sends multiple transactions and reverts all if one fails.\",\"params\":{\"transactions\":\"Encoded transactions. Each transaction is encoded as a packed bytes of                     operation as a uint8 with 0 for a call or 1 for a delegatecall (=> 1 byte),                     to as a address (=> 20 bytes),                     value as a uint256 (=> 32 bytes),                     data length as a uint256 (=> 32 bytes),                     data as bytes.                     see abi.encodePacked for more information on packed encoding\"}}},\"title\":\"Multi Send - Allows to batch multiple transactions into one.\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{\"multiSend(bytes)\":{\"notice\":\"This method is payable as delegatecalls keep the msg.value from the previous call         If the calling method (e.g. execTransaction) received ETH this would revert otherwise\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/lib/MultiSend.sol\":\"MultiSend\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":50000},\"remappings\":[]},\"sources\":{\"contracts/lib/MultiSend.sol\":{\"content\":\"// SPDX-License-Identifier: LGPL-3.0-only\\npragma solidity >=0.7.0 <0.9.0;\\n\\n// ref: https://github.com/safe-global/safe-smart-account/blob/main/contracts/libraries/MultiSend.sol\\n/**\\n * @title Multi Send - Allows to batch multiple transactions into one.\\n * @author Nick Dodson - <nick.dodson@consensys.net>\\n * @author Gon\\u00e7alo S\\u00e1 - <goncalo.sa@consensys.net>\\n * @author Stefan George - @Georgi87\\n * @author Richard Meissner - @rmeissner\\n */\\ncontract MultiSend {\\n  address private immutable MULTISEND_SINGLETON;\\n\\n  constructor() {\\n    MULTISEND_SINGLETON = address(this);\\n  }\\n\\n  /**\\n   * @dev Sends multiple transactions and reverts all if one fails.\\n   * @param transactions Encoded transactions. Each transaction is encoded as a packed bytes of\\n   *                     operation as a uint8 with 0 for a call or 1 for a delegatecall (=> 1 byte),\\n   *                     to as a address (=> 20 bytes),\\n   *                     value as a uint256 (=> 32 bytes),\\n   *                     data length as a uint256 (=> 32 bytes),\\n   *                     data as bytes.\\n   *                     see abi.encodePacked for more information on packed encoding\\n   * @notice This method is payable as delegatecalls keep the msg.value from the previous call\\n   *         If the calling method (e.g. execTransaction) received ETH this would revert otherwise\\n   */\\n  function multiSend(bytes memory transactions) public payable {\\n    require(\\n      address(this) != MULTISEND_SINGLETON,\\n      \\\"MultiSend should only be called via delegatecall\\\"\\n    );\\n    /* solhint-disable no-inline-assembly */\\n    assembly {\\n      let length := mload(transactions)\\n      let i := 0x20\\n      for {\\n        // Pre block is not used in \\\"while mode\\\"\\n      } lt(i, length) {\\n        // Post block is not used in \\\"while mode\\\"\\n      } {\\n        // First byte of the data is the operation.\\n        // We shift by 248 bits (256 - 8 [operation byte]) it right since mload will always load 32 bytes (a word).\\n        // This will also zero out unused data.\\n        let operation := shr(0xf8, mload(add(transactions, i)))\\n        // We offset the load address by 1 byte (operation byte)\\n        // We shift it right by 96 bits (256 - 160 [20 address bytes]) to right-align the data and zero out unused data.\\n        let to := shr(0x60, mload(add(transactions, add(i, 0x01))))\\n        // Defaults `to` to `address(this)` if `address(0)` is provided.\\n        to := or(to, mul(iszero(to), address()))\\n        // We offset the load address by 21 byte (operation byte + 20 address bytes)\\n        let value := mload(add(transactions, add(i, 0x15)))\\n        // We offset the load address by 53 byte (operation byte + 20 address bytes + 32 value bytes)\\n        let dataLength := mload(add(transactions, add(i, 0x35)))\\n        // We offset the load address by 85 byte (operation byte + 20 address bytes + 32 value bytes + 32 data length bytes)\\n        let data := add(transactions, add(i, 0x55))\\n        let success := 0\\n        switch operation\\n        case 0 {\\n          success := call(gas(), to, value, data, dataLength, 0, 0)\\n        }\\n        case 1 {\\n          success := delegatecall(gas(), to, data, dataLength, 0, 0)\\n        }\\n        if eq(success, 0) {\\n          let errorLength := returndatasize()\\n          returndatacopy(0, 0, errorLength)\\n          revert(0, errorLength)\\n        }\\n        // Next entry starts at 85 byte + data length\\n        i := add(i, add(0x55, dataLength))\\n      }\\n    }\\n    /* solhint-enable no-inline-assembly */\\n  }\\n}\\n\",\"keccak256\":\"0x8ddbacf35a1a104354925ded89d058ad21f85cb1e56f10c0daa111e35773cddc\",\"license\":\"LGPL-3.0-only\"}},\"version\":1}",
+  "bytecode": "0x60a060405234801561001057600080fd5b50306080526080516102ca61002f6000396000604f01526102ca6000f3fe60806040526004361061001e5760003560e01c80638d80ff0a14610023575b600080fd5b6100366100313660046101c5565b610038565b005b73ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000163003610101576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603060248201527f4d756c746953656e642073686f756c64206f6e6c792062652063616c6c65642060448201527f7669612064656c656761746563616c6c00000000000000000000000000000000606482015260840160405180910390fd5b805160205b8181101561019157828101805160018201516015830151603584015160f89390931c9360609290921c8015300217929091605501600085801561015057600181146101605761016b565b6000808585888a5af1915061016b565b6000808585895af491505b508061017e573d9550856000803e856000fd5b5050806055018501945050505050610106565b505050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b6000602082840312156101d757600080fd5b813567ffffffffffffffff808211156101ef57600080fd5b818401915084601f83011261020357600080fd5b81358181111561021557610215610196565b604051601f82017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0908116603f0116810190838211818310171561025b5761025b610196565b8160405282815287602084870101111561027457600080fd5b82602086016020830137600092810160200192909252509594505050505056fea2646970667358221220879a5b924042266512771570ee4cdc91b563303b164993a41417cbace93c49db64736f6c63430008140033",
+  "deployedBytecode": "0x60806040526004361061001e5760003560e01c80638d80ff0a14610023575b600080fd5b6100366100313660046101c5565b610038565b005b73ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000163003610101576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603060248201527f4d756c746953656e642073686f756c64206f6e6c792062652063616c6c65642060448201527f7669612064656c656761746563616c6c00000000000000000000000000000000606482015260840160405180910390fd5b805160205b8181101561019157828101805160018201516015830151603584015160f89390931c9360609290921c8015300217929091605501600085801561015057600181146101605761016b565b6000808585888a5af1915061016b565b6000808585895af491505b508061017e573d9550856000803e856000fd5b5050806055018501945050505050610106565b505050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b6000602082840312156101d757600080fd5b813567ffffffffffffffff808211156101ef57600080fd5b818401915084601f83011261020357600080fd5b81358181111561021557610215610196565b604051601f82017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0908116603f0116810190838211818310171561025b5761025b610196565b8160405282815287602084870101111561027457600080fd5b82602086016020830137600092810160200192909252509594505050505056fea2646970667358221220879a5b924042266512771570ee4cdc91b563303b164993a41417cbace93c49db64736f6c63430008140033",
+  "devdoc": {
+    "author": "Nick Dodson - <nick.dodson@consensys.net>Gonçalo Sá - <goncalo.sa@consensys.net>Stefan George - @Georgi87Richard Meissner - @rmeissner",
+    "kind": "dev",
+    "methods": {
+      "multiSend(bytes)": {
+        "details": "Sends multiple transactions and reverts all if one fails.",
+        "params": {
+          "transactions": "Encoded transactions. Each transaction is encoded as a packed bytes of                     operation as a uint8 with 0 for a call or 1 for a delegatecall (=> 1 byte),                     to as a address (=> 20 bytes),                     value as a uint256 (=> 32 bytes),                     data length as a uint256 (=> 32 bytes),                     data as bytes.                     see abi.encodePacked for more information on packed encoding"
+        }
+      }
+    },
+    "title": "Multi Send - Allows to batch multiple transactions into one.",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {
+      "multiSend(bytes)": {
+        "notice": "This method is payable as delegatecalls keep the msg.value from the previous call         If the calling method (e.g. execTransaction) received ETH this would revert otherwise"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [],
+    "types": null
+  }
+}

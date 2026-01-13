@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import Button from "./Button.astro";
+import GetAccessButton from "./GetAccessButton.astro";
+import TitleAnimated from "./TitleAnimated.astro";
+import dashboardImage from "../../public/dashboard.png";
+import cube2Image from "../../public/cube-2.png";
+import cube1Image from "../../public/cube-1.png";
+---
+
+<div
+  id="home"
+  class="flex w-full flex-col items-center justify-center pt-28"
+  style={{
+    background:
+      "linear-gradient(180deg, rgba(242, 247, 255, 0) 11.31%, #F2F7FF 51.76%, #DAE8FF 100%)",
+  }}
+>
+  <div class="mb-20">
+    <TitleAnimated />
+
+    <p
+      class="mt-8 text-center small-devices:text-sm font-poppins px-2 md:px-0 md:text-[20px] text-[#445678] 2xl:text-2xl"
+    >
+      The first open standard for managing on-chain operations
+    </p>
+    <div class="mt-9 flex items-center justify-center gap-3">
+      <GetAccessButton />
+      <a href="#feature">
+        <Button
+          variant="outlined"
+          class="border-[#D4DCEC] text-black 2xl:text-xl"
+        >
+          Learn More
+        </Button>
+      </a>
+    </div>
+  </div>
+  <div class="relative px-5 md:px-0 2xl:w-[60%]">
+    <Image
+      src={dashboardImage}
+      alt="Fountain Dashboard"
+      class="relative z-20 2xl:w-full"
+    />
+
+    <Image
+      src={cube1Image}
+      alt="Cube"
+      class:list="absolute -bottom-[30px] left-[-190px] hidden md:block"
+    />
+    <Image
+      src={cube2Image}
+      alt="Cube"
+      class="absolute -top-[30px] right-[-190px] hidden md:block"
+    />
+  </div>
+</div>

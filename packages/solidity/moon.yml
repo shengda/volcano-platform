@@ -1,0 +1,66 @@
+language: typescript
+type: library
+dependsOn: []
+
+tasks:
+  # Build tasks
+  build:
+    deps:
+      - typechain
+    command: noop
+
+  typechain:
+    command: hardhat typechain
+    inputs:
+      - ./contracts/**/*
+      - hardhat.config.ts
+    outputs:
+      - artifacts
+      - cache
+      - typechain-types
+
+  # Check tasks
+  check:
+    deps:
+      - stylecheck
+      - typecheck
+    command: noop
+
+  typecheck:
+    deps:
+      - build
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - typechain-types
+      - "**/*.ts"
+
+  stylecheck:
+    # command: prettier --check .
+    # deployed without formatting so just deploy to mainnet first then fix this
+    command: noop
+
+  # Test tasks
+  hardhat:
+    deps:
+      - build
+    command: hardhat test
+    inputs:
+      - ./contracts/**/*
+      - typechain-types
+      - "./test/**/*.ts"
+      - "./**/*.sol"
+
+  test:
+    deps:
+      - hardhat
+    command: noop
+
+  # Local tasks
+  clean:
+    command: hardhat clean
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true

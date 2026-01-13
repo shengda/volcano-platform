@@ -1,0 +1,55 @@
+---
+import Card from "./Card.astro";
+
+type Props = {
+  className?: string;
+  isRecurring?: boolean;
+};
+
+const { className, isRecurring } = Astro.props as Props;
+---
+
+<Card className={className}>
+  <div class="mb-5 flex w-full items-center justify-between">
+    <p class="text-[18px] font-[500] text-[#2E3A4E]">Time</p>
+  </div>
+  <div class="flex w-full items-center">
+    <div class="w-1/2">
+      <p class="mb-2 text-[14px] font-[500] text-gray-600">Frequency:</p>
+
+      <p class="text-[14px] font-[500] text-gray-900">
+        {isRecurring ? "Recurring" : "One time"}
+      </p>
+    </div>
+    <div class="w-1/2">
+      <p class="mb-2 text-[14px] font-[500] text-gray-600">
+        {isRecurring ? "Every" : "Schedule"}:
+      </p>
+
+      {
+        isRecurring ? (
+          <p class="text-[14px] font-[500] text-gray-900">1 d, 2 h, 30 m</p>
+        ) : (
+          <div class="h-3 w-20 rounded-xl bg-[#D4DCEC] md:w-32" />
+        )
+      }
+    </div>
+  </div>
+
+  {
+    isRecurring && (
+      <div class="mt-5 flex w-full items-center justify-between">
+        <div class="w-1/2">
+          <p class="mb-2 text-[14px] font-[500] text-gray-600">From:</p>
+
+          <div class="h-3 w-20 rounded-xl bg-[#D4DCEC] md:w-32" />
+        </div>
+        <div class="w-1/2">
+          <p class="mb-2 text-[14px] font-[500] text-gray-600">To:</p>
+
+          <div class="h-3 w-20 rounded-xl bg-[#D4DCEC] md:w-32" />
+        </div>
+      </div>
+    )
+  }
+</Card>

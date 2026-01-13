@@ -1,0 +1,229 @@
+specVersion: 1.0.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: AutomationManager
+    network: base
+    source:
+      abi: AutomationManager
+      address: "0x31a1C4a467a64A4A48c0fF38868DC598B37E8CDe"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - AutomationCancelled
+        - AutomationCreated
+        - AutomationExecuted
+        - AutomationPaused
+        - AutomationPending
+        - AutomationUnpaused
+        - OwnershipTransferred
+      abis:
+        - name: AutomationManager
+          file: ./abis/AutomationManager.json
+      eventHandlers:
+        - event: AutomationCancelled(indexed address,indexed bytes32,indexed uint256)
+          handler: handleAutomationCancelled
+        - event: AutomationCreated(indexed address,indexed bytes32,indexed bool,string,uint256)
+          handler: handleAutomationCreated
+        - event: AutomationExecuted(indexed address,indexed bytes32,indexed
+            uint256,uint256)
+          handler: handleAutomationExecuted
+        - event: AutomationPaused(indexed address,indexed bytes32,indexed uint256)
+          handler: handleAutomationPaused
+        - event: AutomationPending(indexed address,indexed bytes32,indexed
+            bytes32,uint256,uint256)
+          handler: handleAutomationPending
+        - event: AutomationUnpaused(indexed address,indexed bytes32,indexed uint256)
+          handler: handleAutomationUnpaused
+        - event: OwnershipTransferred(indexed address,indexed address)
+          handler: handleOwnershipTransferred
+      file: ./src/automation-manager.ts
+  - kind: ethereum
+    name: AllowlistPolicy
+    network: base
+    source:
+      abi: AllowlistPolicy
+      address: "0x9e2FEf82aFf3f0D0a2985765c8cb09f9B5447EBb"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - AccessListSet
+      abis:
+        - name: AllowlistPolicy
+          file: ./abis/AllowlistPolicy.json
+      eventHandlers:
+        - event: AccessListSet(indexed bytes32,indexed address,indexed
+            bytes32,(bytes4,uint256,uint8,uint8)[])
+          handler: handleAccessListSet
+      file: ./src/allowlist-policy.ts
+  - kind: ethereum
+    name: PolicyManager
+    network: base
+    source:
+      abi: PolicyManager
+      address: "0xB0778CF2659Ee81eedf3873af5Ea8FA7A2073FfB"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - AddedDelegateToGroup
+        - AddedGroupToSafe
+        - DelegateTxExecutionFailure
+        - DelegateTxExecutionSuccess
+        - EditorDelegateAdded
+        - EditorDelegateRemoved
+        - EditorSet
+        - GroupPolicyAccessSet
+        - RemovedDelegateFromGroup
+        - RemovedGroupFromSafe
+      abis:
+        - name: PolicyManager
+          file: ./abis/PolicyManager.json
+      eventHandlers:
+        - event: AddedDelegateToGroup(indexed bytes32,indexed address)
+          handler: handleAddedDelegateToGroup
+        - event: AddedGroupToSafe(indexed bytes32,indexed address)
+          handler: handleAddedGroupToSafe
+        - event:
+            DelegateTxExecutionFailure(indexed address,indexed address,indexed
+            bytes32)
+          handler: handleDelegateTxExecutionFailure
+        - event:
+            DelegateTxExecutionSuccess(indexed address,indexed address,indexed
+            bytes32)
+          handler: handleDelegateTxExecutionSuccess
+        - event: EditorDelegateAdded(indexed address,indexed address)
+          handler: handleEditorDelegateAdded
+        - event: EditorDelegateRemoved(indexed address,indexed address)
+          handler: handleEditorDelegateRemoved
+        - event: EditorSet(indexed bytes32,indexed address)
+          handler: handleEditorSet
+        - event: GroupPolicyAccessSet(indexed bytes32,indexed bytes32,address[])
+          handler: handleGroupPolicyAccessSet
+        - event: RemovedDelegateFromGroup(indexed bytes32,indexed address)
+          handler: handleRemovedDelegateFromGroup
+        - event: RemovedGroupFromSafe(indexed bytes32,indexed address)
+          handler: handleRemovedGroupFromSafe
+      file: ./src/policy-manager.ts
+  - kind: ethereum
+    name: SpendingLimitPolicy
+    network: base
+    source:
+      abi: SpendingLimitPolicy
+      address: "0xB4D3804a14Cb72d60d2A26076751C0bAad216450"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - DestinationAdded
+        - DestinationRemoved
+        - SpendingLimitsSet
+      abis:
+        - name: SpendingLimitPolicy
+          file: ./abis/SpendingLimitPolicy.json
+      eventHandlers:
+        - event: DestinationAdded(indexed bytes32,indexed address,indexed address)
+          handler: handleDestinationAdded
+        - event: DestinationRemoved(indexed bytes32,indexed address,indexed address)
+          handler: handleDestinationRemoved
+        - event: SpendingLimitsSet(indexed bytes32,indexed address,indexed
+            bytes32,(uint256,uint8,uint8)[])
+          handler: handleSpendingLimitsSet
+      file: ./src/spending-limit-policy.ts
+  - kind: ethereum
+    name: SwapLimitPolicy
+    network: base
+    source:
+      abi: SwapLimitPolicy
+      address: "0xA897b0CB94E9E55D7F967a397e1B7894C2efC34d"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - SwapLimitsSet
+      abis:
+        - name: SwapLimitPolicy
+          file: ./abis/SwapLimitPolicy.json
+      eventHandlers:
+        - event: SwapLimitsSet(indexed bytes32,indexed address,indexed
+            bytes32,(uint256,address,uint8)[])
+          handler: handleSwapLimitsSet
+      file: ./src/swap-limit-policy.ts
+  - kind: ethereum
+    name: IntentActionManager
+    network: base
+    source:
+      abi: IntentActionManager
+      address: "0x37BD958EDDE1Dcb2f847E58dAE116875Ed5C2a17"
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - IntentActionComplete
+      abis:
+        - name: IntentActionManager
+          file: ./abis/IntentActionManager.json
+      eventHandlers:
+        - event: IntentActionComplete(indexed address,indexed bytes32)
+          handler: handleIntentActionComplete
+      file: ./src/intent-action-manager.ts
+  - kind: ethereum/contract
+    name: ProxyFactory
+    network: base
+    source:
+      address: "0xC22834581EbC8527d974F8a1c97E1bEA4EF910BC"
+      abi: ProxyFactory
+      startBlock: 22278229
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - ContractBasedAccount
+      abis:
+        - name: ProxyFactory
+          file: ./abis/ProxyFactory.json
+      eventHandlers:
+        - event: ProxyCreation(address,address)
+          handler: handleNewProxy
+      file: ./src/handle-new-proxy.ts
+templates:
+  - name: SafeEvent
+    kind: ethereum/contract
+    network: base
+    source:
+      abi: SafeEvents
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      file: ./src/safe-events.ts
+      entities:
+        - SafeEvents
+      abis:
+        - name: SafeEvents
+          file: ./abis/SafeEvents.json
+      eventHandlers:
+        - event: CalculatedSellAmount(indexed bytes32,indexed uint256,indexed address)
+          handler: handleCalculatedSellAmount
+        - event: PreLiquidateInfo(indexed address,indexed uint256,indexed uint256)
+          handler: handlePreLiquidateInfo
+        - event: ReceivedTokenAmounts(indexed uint256,indexed address)
+          handler: handleReceivedTokenAmounts

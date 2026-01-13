@@ -1,0 +1,119 @@
+language: typescript
+dependsOn:
+  - common
+  - drizzle
+  - protocol-sdk
+  - solidity
+
+tasks:
+  # Local tasks
+  clean:
+    command: hardhat clean
+    local: true
+
+  dev:
+    deps:
+      - build
+    command: node --watch -r ts-node/register/transpile-only ./src/server.ts
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true
+
+  typewatch:
+    command: tsc --noEmit --watch
+    local: true
+
+  check:
+    deps:
+      - depcruise
+      - format
+      - lint
+      - test
+      - typecheck
+    command: noop
+    local: true
+
+  # CI tasks
+  hardhat-compile:
+    command: hardhat compile
+    outputs:
+      - artifacts/
+      - cache/
+      - typechain-types/
+
+  hardhat:
+    deps:
+      - solidity:hardhat
+      - protocol-sdk:hardhat
+      - build
+    command: hardhat test
+
+  vitest:
+    deps:
+      - common:vitest
+      - protocol-sdk:vitest
+      - build
+    command: vitest --run --pool=forks
+
+  test:
+    deps:
+      - hardhat
+      - vitest
+    command: noop
+
+  depcruise:
+    command: depcruise src/ test/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+
+  typecheck:
+    deps:
+      - build
+      - protocol-sdk:typecheck
+      - common:typecheck
+      - solidity:typecheck
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .
+
+  # Build tasks
+  build:
+    deps:
+      - hardhat-compile
+      - protocol-sdk:build
+      - codegen
+      - testgen
+    command: noop
+
+  codegen:
+    command: pnpm graphql-codegen --config codegen.ts
+    inputs:
+      - codegen.ts
+      - src/**/*.graphql
+      - src/**/schema.mappers.ts
+    outputs:
+      - src/graphql/generated
+
+  testgen:
+    deps:
+      - codegen
+    command: pnpm graphql-codegen --config test/graphql/codegen.ts
+    inputs:
+      - test/graphql/codegen.ts
+      - test/**/*.ts
+      - src/**/*.test.ts
+    outputs:
+      - test/graphql/generated

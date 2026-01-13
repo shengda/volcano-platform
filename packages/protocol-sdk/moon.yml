@@ -1,0 +1,79 @@
+language: typescript
+type: library
+dependsOn:
+  - common
+  - solidity
+
+tasks:
+  # Local tasks
+  clean:
+    command: hardhat clean
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true
+
+  check:
+    deps:
+      - depcruise
+      - format
+      - lint
+      - test
+      - typecheck
+    command: noop
+    local: true
+
+  typewatch:
+    command: tsc --noEmit --watch
+    local: true
+
+  # CI tasks
+  hardhat:
+    deps:
+      - solidity:hardhat
+      - build
+    command: hardhat test
+
+  vitest:
+    deps:
+      - common:vitest
+      - build
+    command: vitest --run
+
+  test:
+    deps:
+      - hardhat
+      - vitest
+    command: noop
+
+  depcruise:
+    command: depcruise src/ test/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+
+  typecheck:
+    deps:
+      - build
+      - solidity:typecheck
+      - common:typecheck
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .
+
+  # Build tasks
+  build:
+    deps:
+      - solidity:build
+    command: noop

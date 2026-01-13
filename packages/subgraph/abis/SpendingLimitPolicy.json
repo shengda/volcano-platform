@@ -1,0 +1,750 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_manager",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "target",
+        "type": "address"
+      }
+    ],
+    "name": "AddressEmptyCode",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "FailedInnerCall",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "IsNotEditor",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "SpendingLimitEmpty",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "destination",
+        "type": "address"
+      }
+    ],
+    "name": "SpendingLimitInvalidDestination",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct SpendingLimit[]",
+        "name": "limits",
+        "type": "tuple[]"
+      }
+    ],
+    "name": "SpendingLimitInvalidProof",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct SpendingLimit[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "name": "SpendingLimitsNotSorted",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SpendingLimitsTooLarge",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "destination",
+        "type": "address"
+      }
+    ],
+    "name": "DestinationAdded",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "destination",
+        "type": "address"
+      }
+    ],
+    "name": "DestinationRemoved",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "limitHash",
+        "type": "bytes32"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "indexed": false,
+        "internalType": "struct SpendingLimit[]",
+        "name": "limits",
+        "type": "tuple[]"
+      }
+    ],
+    "name": "SpendingLimitsSet",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "MAX_DESTINATIONS",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "MAX_LIMITS",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "address[]",
+        "name": "destination",
+        "type": "address[]"
+      }
+    ],
+    "name": "addDestinations",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct SpendingLimit[]",
+        "name": "limits",
+        "type": "tuple[]"
+      }
+    ],
+    "name": "addSpendingLimits",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "destination",
+        "type": "address"
+      }
+    ],
+    "name": "destinations",
+    "outputs": [
+      {
+        "internalType": "enum GEBoolLib.Bool",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct SpendingLimit[]",
+        "name": "limits",
+        "type": "tuple[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "hourlySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "dailySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "weeklySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "monthlySpent",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct PolicyTypes.SpentPerTimePeriodMin",
+        "name": "spent",
+        "type": "tuple"
+      }
+    ],
+    "name": "getApprovalsNumber",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "safe",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "delegate",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "getSpentPerTimePeriod",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "hourlySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "dailySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "weeklySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "monthlySpent",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint40",
+            "name": "hourlyReset",
+            "type": "uint40"
+          },
+          {
+            "internalType": "uint40",
+            "name": "dailyReset",
+            "type": "uint40"
+          },
+          {
+            "internalType": "uint40",
+            "name": "weeklyReset",
+            "type": "uint40"
+          },
+          {
+            "internalType": "uint40",
+            "name": "monthlyReset",
+            "type": "uint40"
+          }
+        ],
+        "internalType": "struct PolicyTypes.SpentPerTimePeriod",
+        "name": "spent",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "valueLimit",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum PolicyTypes.TimePeriod",
+            "name": "timePeriod",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct SpendingLimit[]",
+        "name": "limits",
+        "type": "tuple[]"
+      }
+    ],
+    "name": "isSpendingLimitSorted",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "manager",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes[]",
+        "name": "data",
+        "type": "bytes[]"
+      }
+    ],
+    "name": "multicall",
+    "outputs": [
+      {
+        "internalType": "bytes[]",
+        "name": "results",
+        "type": "bytes[]"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "groupId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "address[]",
+        "name": "destination",
+        "type": "address[]"
+      }
+    ],
+    "name": "removeDestinations",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "safe",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "delegate",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "spentPerTimePeriod",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "hourlySpent",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "dailySpent",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "weeklySpent",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "monthlySpent",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint40",
+        "name": "hourlyReset",
+        "type": "uint40"
+      },
+      {
+        "internalType": "uint40",
+        "name": "dailyReset",
+        "type": "uint40"
+      },
+      {
+        "internalType": "uint40",
+        "name": "weeklyReset",
+        "type": "uint40"
+      },
+      {
+        "internalType": "uint40",
+        "name": "monthlyReset",
+        "type": "uint40"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "safe",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "delegate",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "groupId",
+            "type": "bytes32"
+          },
+          {
+            "components": [
+              {
+                "components": [
+                  {
+                    "internalType": "address",
+                    "name": "to",
+                    "type": "address"
+                  },
+                  {
+                    "internalType": "bytes",
+                    "name": "data",
+                    "type": "bytes"
+                  },
+                  {
+                    "internalType": "uint256",
+                    "name": "value",
+                    "type": "uint256"
+                  },
+                  {
+                    "internalType": "enum SafeTypes.Operation",
+                    "name": "operation",
+                    "type": "uint8"
+                  }
+                ],
+                "internalType": "struct SafeTypes.Tx",
+                "name": "transaction",
+                "type": "tuple"
+              },
+              {
+                "internalType": "uint256",
+                "name": "transactionIndex",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct PolicyTypes.Action",
+            "name": "action",
+            "type": "tuple"
+          },
+          {
+            "internalType": "bytes",
+            "name": "policyProof",
+            "type": "bytes"
+          }
+        ],
+        "internalType": "struct PolicyTypes.ValidatePolicyTx",
+        "name": "parameter",
+        "type": "tuple"
+      }
+    ],
+    "name": "validatePolicyTx",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "enum PolicyTypes.PolicyAction",
+            "name": "action",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint8",
+            "name": "approvals",
+            "type": "uint8"
+          }
+        ],
+        "internalType": "struct PolicyTypes.PolicyOutput",
+        "name": "output",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

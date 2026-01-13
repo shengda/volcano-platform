@@ -1,0 +1,289 @@
+extend type Query {
+  delegate(input: DelegateInput!): [DelegateSpending!]!
+  """
+  Returns the types of policies that are present in the
+  given rule group.
+  """
+  policyTypes(input: PolicyTypesInput!): [PolicyType!]!
+  recommendedPolicyDelegateTransfer(
+    input: CreateDelegateTransferInput!
+  ): RecommendedPolicyDelegateRules!
+  recommendedPolicyDelegateSmartContractTransaction(
+    input: RecommendedDelegateSmartContractTxInput!
+  ): RecommendedPolicyDelegateRules!
+  recommendedPolicyDelegateSwap(
+    input: RecommendedDelegateSwapInput!
+  ): RecommendedPolicyDelegateRules!
+  getAutomationExecutionDetails(
+    input: GetAutomationExecDetailsInput!
+  ): AutomationExecutionDetailsRes!
+  getIntentCompletedDetails(
+    input: GetIntentCompletedDetailsInput!
+  ): IntentCompletedDetails
+  automation(input: GetAutomationInput!): SimpleAutomationStruct!
+  recommendedPolicyDelegateBatch(
+    input: RecommendedDelegateBatchInput!
+  ): RecommendedPolicyDelegateRules!
+}
+
+input RecommendedDelegateBatchInput {
+  safeId: SafeId!
+  transfers: [CreateDelegateTransferInput!]
+  smartContracts: [RecommendedDelegateSmartContractTxInput!]
+  swaps: [RecommendedDelegateSwapInput!]
+}
+
+input GetAutomationInput {
+  automationManagerAddress: Address!
+  safeAddress: Address!
+  automationNonce: BigInt!
+  chainId: ChainId!
+}
+
+type SimpleAutomationStruct {
+  status: BigInt!
+  approvalRequired: Boolean!
+  taskId: String!
+  transactionIndex: BigInt!
+  maxExecutions: BigInt!
+  deadline: BigInt!
+  automationHash: String!
+}
+
+input DelegateInput {
+  """
+  The address of the delegate to lookup.
+  """
+  delegateAddress: Address!
+
+  """
+  SafeId parameter that filters for a specific Safe.
+  """
+  safeId: SafeId!
+
+  """
+  Optional tokenAddress parameter that filters for a specific Token.
+  """
+  tokenAddress: Address
+}
+
+input RecommendedDelegateSmartContractTxInput {
+  safeId: SafeId!
+  delegateAddress: Address!
+  to: Address!
+  data: String!
+  value: BigInt!
+}
+
+input GetAutomationExecDetailsInput {
+  safeAddress: Address!
+  txHash: String!
+  chainId: ChainId!
+}
+
+input GetIntentCompletedDetailsInput {
+  safeIntentHash: String!
+  chainId: ChainId!
+}
+
+type ExecutionDetailsTransfer {
+  from: Address!
+  to: Address!
+  value: String!
+  tokenAddress: String!
+}
+
+type TokenDetails {
+  tokenAddress: Address!
+  amount: String!
+  symbol: String
+  decimals: Int
+}
+type RemovePositionStats {
+  totalLiquidityBefore: String!
+  removedLiquidity: String!
+  receivedTokens: [TokenDetails!]!
+}
+type IntentCompletedDetails {
+  twapExecutionStats: [AutomationExecutionDetailsRes!]
+  initialRemovalStats: AutomationExecutionDetailsRes
+}
+type AutomationExecutionDetailsRes {
+  outgoingTransfers: [ExecutionDetailsTransfer!]
+  incomingTransfers: [ExecutionDetailsTransfer!]
+  removePositionStats: RemovePositionStats
+  gasFee: String!
+  blockNumber: Int!
+  taskId: String
+  chainId: ChainId
+  safeAddress: Address
+  blockTimestamp: Int
+  transactionHash: String!
+  feeDetails: FeeDetails
+}
+
+type FeeDetails {
+  slippage: String
+  gelatoFee: String
+}
+
+input RecommendedDelegateSwapInput {
+  safeId: SafeId!
+  delegateAddress: Address!
+  sellToken: Address!
+  buyToken: Address!
+  sellAmount: BigInt!
+  buyAmount: BigInt!
+}
+
+input PolicyTypesInput {
+  safeId: SafeId!
+  groupId: String!
+}
+
+enum TimePeriod {
+  Daily
+  Weekly
+  Monthly
+}
+
+enum PolicyType {
+  SpendingLimit
+  Allowlist
+  SwapLimit
+}
+
+type DelegateSpending {
+  tokenAddress: Address!
+  dailySpent: BigInt!
+  weeklySpent: BigInt!
+  monthlySpent: BigInt!
+}
+
+type SpendingLimit {
+  valueLimit: BigInt!
+  timePeriod: TimePeriod!
+  approvals: BigInt!
+}
+
+type FunctionAccess {
+  sig: String!
+  valueLimit: BigInt!
+}
+
+type AllowlistPolicy {
+  target: Address!
+  policyHash: String!
+  functionAccesses: [FunctionAccess!]!
+}
+
+type SwapLimit {
+  inputTokenAmount: BigInt!
+  outputToken: Address!
+  timePeriod: TimePeriod!
+}
+
+type SwapPolicy {
+  inputToken: Address!
+  swapLimits: [SwapLimit!]!
+}
+
+type PolicyRules {
+  groupId: String!
+  delegates: [Address!]!
+  transferControls: [TransferControls!]!
+  allowlistPolicies: [AllowlistPolicy!]!
+  swapPolicies: [SwapPolicy!]!
+}
+
+type RecommendedPolicyDelegateRules {
+  policyRules: PolicyRules!
+  nextTransactionIndex: BigInt!
+  approvalThreshold: BigInt!
+}
+
+type TransferControls {
+  tokenAddress: Address!
+  destinations: [Address!]!
+  spendingLimits: [SpendingLimit!]!
+}
+
+# PolicyManager changes
+
+interface PolicyChange {
+  groupId: String!
+}
+
+type InitializeEditor implements PolicyChange {
+  groupId: String!
+}
+
+type AddGroupPolicyAccess implements PolicyChange {
+  groupId: String!
+  policies: [Address!]!
+}
+
+type RemoveGroupPolicyAccess implements PolicyChange {
+  groupId: String!
+  policies: [Address!]!
+}
+
+type AddGroupToSafe implements PolicyChange {
+  groupId: String!
+}
+
+type RemoveGroupFromSafe implements PolicyChange {
+  groupId: String!
+}
+
+type AddDelegatesToGroup implements PolicyChange {
+  groupId: String!
+  delegates: [Address!]!
+}
+
+type RemoveDelegatesFromGroup implements PolicyChange {
+  groupId: String!
+  delegates: [Address!]!
+}
+
+# SpendingLimitPolicy changes
+
+type AddDestinations implements PolicyChange {
+  groupId: String!
+  token: Address!
+  destinations: [Address!]!
+}
+
+type RemoveDestinations implements PolicyChange {
+  groupId: String!
+  token: Address!
+  destinations: [Address!]!
+}
+
+type AddSpendingLimits implements PolicyChange {
+  groupId: String!
+  token: Address!
+  limits: [SpendingLimit!]!
+}
+
+# AllowlistPolicy changes
+
+type SetContractAccess implements PolicyChange {
+  groupId: String!
+  target: Address!
+  allowed: Boolean!
+}
+
+type SetAccessList implements PolicyChange {
+  groupId: String!
+  target: Address!
+  functionAccesses: [FunctionAccess!]!
+}
+
+# SwapLimitPolicy changes
+
+type AddSwapLimits implements PolicyChange {
+  groupId: String!
+  inputToken: Address!
+  limits: [SwapLimit!]!
+}

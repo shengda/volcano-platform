@@ -1,0 +1,14 @@
+{
+  "id": "3570778b-1ad1-4772-a360-c20d3979869d",
+  "prevId": "15e1ef8e-ff88-4b23-b32e-2d78c35a63d9",
+  "version": "5",
+  "dialect": "pg",
+  "tables": {},
+  "enums": {},
+  "schemas": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

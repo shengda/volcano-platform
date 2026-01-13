@@ -1,0 +1,23 @@
+tasks:
+  act:
+    platform: system
+    command: act --container-architecture linux/amd64 --platform ubuntu-latest-xl=catthehacker/ubuntu:act-latest pull_request
+    local: true
+
+  format:
+    deps:
+      - api:format
+      - common:format
+      - protocol-sdk:format
+      - web:format
+    command: noop
+    local: true
+
+  lint:
+    deps:
+      - api:lint
+      - common:lint
+      - protocol-sdk:lint
+      - web:lint
+    command: noop
+    local: true

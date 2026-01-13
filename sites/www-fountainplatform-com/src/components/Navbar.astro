@@ -1,0 +1,24 @@
+---
+import GetAccessButton from "./GetAccessButton.astro";
+import { Image } from "astro:assets";
+import logoFountain from "../../public/logo-icon.svg";
+---
+
+<nav
+  class="fixed z-50 small-devices:px-2 flex w-full items-center justify-between bg-white p-6 md:justify-around"
+>
+  <Image src={logoFountain} alt="Fountain" />
+  <ul class="hidden list-none items-center gap-6 md:flex 2xl:text-xl">
+    <a href="#home" class="font-poppins"> Home </a>
+
+    <a href="#feature" class="font-poppins"> Features </a>
+    <a
+      href="https://joinfountain.notion.site/Fountain-a8709367bc824ae595f7355d14187ee9"
+      target="_blank"
+      class="font-poppins"
+    >
+      Careers
+    </a>
+  </ul>
+  <GetAccessButton />
+</nav>

@@ -1,0 +1,1814 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+scalar AbiId
+
+type AccessList {
+  createdAt: DateTime!
+  email: Email!
+  firstName: String!
+  lastName: String!
+}
+
+type AddDelegatesToGroup implements PolicyChange {
+  delegates: [Address!]!
+  groupId: String!
+}
+
+type AddDestinations implements PolicyChange {
+  destinations: [Address!]!
+  groupId: String!
+  token: Address!
+}
+
+type AddGroupPolicyAccess implements PolicyChange {
+  groupId: String!
+  policies: [Address!]!
+}
+
+type AddGroupToSafe implements PolicyChange {
+  groupId: String!
+}
+
+input AddSecretsToTaskIdInput {
+  automationNonce: Int
+  chainId: ChainId!
+  safeAddress: Address
+  taskId: String!
+}
+
+type AddSpendingLimits implements PolicyChange {
+  groupId: String!
+  limits: [SpendingLimit!]!
+  token: Address!
+}
+
+type AddSwapLimits implements PolicyChange {
+  groupId: String!
+  inputToken: Address!
+  limits: [SwapLimit!]!
+}
+
+input AddWalletsToGroupInput {
+  groupId: WalletGroupId!
+  organizationId: OrganizationId!
+  walletIds: [WalletId!]!
+}
+
+scalar Address
+
+type AllowlistPolicy {
+  functionAccesses: [FunctionAccess!]!
+  policyHash: String!
+  target: Address!
+}
+
+input AllowlistPolicyInput {
+  functionAccesses: [FunctionAccessInput!]!
+  policyHash: String!
+  target: Address!
+}
+
+type ApiKey {
+  createdAt: DateTime!
+  id: ApiKeyId!
+  key: String!
+  lastUsed: DateTime
+  name: String!
+}
+
+scalar ApiKeyId
+
+type Asset {
+  chainId: ChainId!
+  contractAddress: Address!
+  decimals: Int!
+  name: String!
+  priceQuote: PriceQuote
+  symbol: String!
+}
+
+type AutomationExecutionDetailsRes {
+  blockNumber: Int!
+  blockTimestamp: Int
+  chainId: ChainId
+  feeDetails: FeeDetails
+  gasFee: String!
+  incomingTransfers: [ExecutionDetailsTransfer!]
+  outgoingTransfers: [ExecutionDetailsTransfer!]
+  removePositionStats: RemovePositionStats
+  safeAddress: Address
+  taskId: String
+  transactionHash: String!
+}
+
+input AutomationTransactionInput {
+  taskId: String
+  transactionId: TransactionId
+  type: AutomationTxType
+}
+
+enum AutomationTxType {
+  cancel
+  start
+}
+
+enum AutomationType {
+  offchain
+  onchain
+}
+
+type Balance {
+  asset: Asset!
+  assetBalance: String!
+}
+
+scalar BigInt
+
+union BuiltTransaction = SafeIntent | StartAutomationTransaction
+
+scalar ChainId
+
+input ChangePriceInput {
+  chainId: ChainId!
+  mode: String
+  newPrice: Float!
+  token0: Address!
+  token1: Address!
+}
+
+type Confirmation {
+  """The timestamp that this Signature was submitted to us."""
+  createdAt: DateTime!
+  """The final signature as a string."""
+  signature: String!
+  """
+  The classification of the signer of this confirmation -
+  i.e. whether or not they are acting as an owner or a delegate.
+  """
+  signerClassification: SignerClassification!
+  """The signing wallet."""
+  wallet: Wallet!
+}
+
+interface Contact {
+  contactId: ContactId!
+  createdAt: DateTime!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgAddress: String
+  orgName: String
+}
+
+scalar ContactId
+
+enum ContactType {
+  EXTERNAL
+  INTERNAL
+}
+
+input CreateApiKeyInput {
+  name: String!
+}
+
+input CreateContactInput {
+  contactType: ContactType!
+  individualContactInput: IndividualContactInput
+  organizationContactInput: OrganizationContactInput
+  organizationId: OrganizationId!
+}
+
+input CreateCustomAbiInput {
+  """The custom ABI for the contract."""
+  abi: String!
+  """The chain ID where the contract is deployed."""
+  chainId: ChainId!
+  """The address of the contract."""
+  contractAddress: Address!
+  """Name of the contract"""
+  name: String!
+  """Organization ID where is gonna be stored the ABI."""
+  organizationId: OrganizationId!
+}
+
+input CreateDelegateTransferInput {
+  """The amount of tokens to transfer."""
+  amount: BigInt!
+  """
+  The contract address of the token to transfer.
+  NATIVE_CURRENCY_ADDRESS is used for ETH or native asset
+  """
+  contractAddress: Address!
+  """The address of the delegate."""
+  delegateAddress: Address!
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+  """The address of the recipient."""
+  toAddress: Address!
+}
+
+input CreateOwnerTransferInput {
+  """The amount of tokens to transfer."""
+  amount: BigInt!
+  """
+  The contract address of the token to transfer.
+  NATIVE_CURRENCY_ADDRESS is used for ETH or native asset
+  """
+  contractAddress: Address!
+  """
+  The nonce for this Safe transaction.
+  If nonce is not provided, the next recommended nonce will be used.
+  """
+  nonce: Int
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+  """The address of the recipient."""
+  toAddress: Address!
+}
+
+input CreateSafeOwnershipUpdateTransactionInput {
+  """
+  If specifed, sets the approval threshold of the safe to this value.
+  
+  This must be at least 1, and less than or equal to the current number of safe
+  owners.
+  
+  If adding owners, this cannot be greater than the number of current safe
+  owners + 1. This is due to a limitiation on the Safe contracts.
+  """
+  newThreshold: Int
+  """
+  The nonce to use for this transaction.
+  
+  If unset, the next recommended nonce will be used.
+  """
+  nonce: Int
+  """
+  If specified, will add these addresses as safe owners.
+  
+  None of these addresses must currently be safe owners.
+  """
+  ownersToAdd: [Address!]
+  """
+  If specified, will remove these addresses as safe owners.
+  
+  All of these addresses must currently be safe owners.
+  """
+  ownersToRemove: [Address!]
+  """
+  The ID of the safe to update ownership of.
+  
+  The chain in scope during this request is the chain that this safe is
+  deployed on.
+  """
+  safeId: SafeId!
+}
+
+input CreateTemplateInput {
+  chainId: ChainId!
+  data: String!
+  name: String!
+  operation: Operation!
+  organizationId: OrganizationId!
+  to: Address!
+  value: String!
+}
+
+input CreateUpdatePolicyTransactionInput {
+  """
+  The nonce for this Safe transaction.
+  If nonce is not provided, the next recommended nonce will be used.
+  """
+  nonce: Int
+  """The final desired state for the Safe's policy rules."""
+  policyRules: [PolicyRulesInput!]!
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+}
+
+input CreateWalletGroupInput {
+  name: String!
+  organizationId: OrganizationId!
+  walletIds: [WalletId!]!
+}
+
+input CreateWalletInput {
+  address: Address!
+  chainIds: [ChainId!]!
+  contactId: ContactId!
+  groupIds: [WalletGroupId!]
+  name: String!
+  organizationId: OrganizationId!
+}
+
+type CustomAbi {
+  """The custom ABI for the contract."""
+  abi: String!
+  """The chain ID where the contract is deployed."""
+  chainId: ChainId!
+  """The address of the contract."""
+  contractAddress: Address!
+  id: AbiId
+  """Name of the contract"""
+  name: String!
+}
+
+scalar DateTime
+
+type DebugData {
+  generatedTx: TransactionData
+  triggered: Boolean
+}
+
+type DelegateBatchTransaction implements DelegateTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  delegateAddress: Address!
+  delegateTxHash: String!
+  executionDetails: TransactionExecutionDetails
+  recommendedPolicy: PolicyRules!
+  safe: Safe!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  transactionIndex: Int!
+  txData: TransactionData!
+}
+
+input DelegateInput {
+  """The address of the delegate to lookup."""
+  delegateAddress: Address!
+  """SafeId parameter that filters for a specific Safe."""
+  safeId: SafeId!
+  """Optional tokenAddress parameter that filters for a specific Token."""
+  tokenAddress: Address
+}
+
+input DelegateProvideLiquidity {
+  chainId: ChainId!
+  mode: String
+  receiver: Address!
+  token0: Address!
+  token1: Address!
+}
+
+type DelegateSmartContractTransaction implements DelegateTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  delegateAddress: Address!
+  delegateTxHash: String!
+  executionDetails: TransactionExecutionDetails
+  recommendedPolicy: PolicyRules!
+  safe: Safe!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  transactionIndex: Int!
+  txData: TransactionData!
+}
+
+type DelegateSpending {
+  dailySpent: BigInt!
+  monthlySpent: BigInt!
+  tokenAddress: Address!
+  weeklySpent: BigInt!
+}
+
+type DelegateSwap implements DelegateTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  delegateAddress: Address!
+  delegateTxHash: String!
+  executionDetails: TransactionExecutionDetails
+  recommendedPolicy: PolicyRules!
+  safe: Safe!
+  status: TransactionStatus!
+  swap: SwapData!
+  transactionId: TransactionId!
+  transactionIndex: Int!
+  txData: TransactionData!
+}
+
+interface DelegateTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  """The timestamp that this Transaction was proposed."""
+  createdAt: DateTime!
+  """The user that created this Transaction."""
+  createdBy: User!
+  """The address of the delegate initiating this Transaction."""
+  delegateAddress: Address!
+  """The hash of the safe tx data that needs to be signed."""
+  delegateTxHash: String!
+  executionDetails: TransactionExecutionDetails
+  recommendedPolicy: PolicyRules!
+  """The Safe this Transaction belongs to."""
+  safe: Safe!
+  """The status of this Transaction."""
+  status: TransactionStatus!
+  """The internal Fountain ID for this Transaction."""
+  transactionId: TransactionId!
+  """The Transaction index of the delegate transaction."""
+  transactionIndex: Int!
+  """The data for this Transaction."""
+  txData: TransactionData!
+}
+
+enum DelegateTransactionType {
+  """
+  The __typename for delegate transactions that execute a batch transaction.
+  """
+  DelegateBatchTransaction
+  """
+  The __typename for delegate transactions that execute a smart contract function.
+  """
+  DelegateSmartContractTransaction
+  """The __typename for delegate transactions that swap tokens."""
+  DelegateSwap
+  """
+  The __typename for delegate transactions that transfer funds out of Safe.
+  """
+  DelegateTransfer
+}
+
+type DelegateTransfer implements DelegateTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  delegateAddress: Address!
+  delegateTxHash: String!
+  executionDetails: TransactionExecutionDetails
+  recommendedPolicy: PolicyRules!
+  safe: Safe!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  transactionIndex: Int!
+  transfer: TransferData!
+  txData: TransactionData!
+}
+
+input DeleteWalletGroupInput {
+  groupId: WalletGroupId!
+  organizationId: OrganizationId!
+}
+
+input DeleteWalletInput {
+  organizationId: OrganizationId!
+  walletId: WalletId!
+}
+
+scalar Email
+
+type Error {
+  code: Int!
+  description: String
+  reason: String!
+}
+
+type ErrorResponse {
+  error: Error!
+}
+
+union ErrorWrappedZeroExSwapPrice = ErrorResponse | ZeroExSwapPrice
+
+union ErrorWrappedZeroExSwapQuote = ErrorResponse | ZeroExSwapQuote
+
+type ExecutionDetailsTransfer {
+  from: Address!
+  to: Address!
+  tokenAddress: String!
+  value: String!
+}
+
+type ExternalContact implements Contact {
+  contactId: ContactId!
+  createdAt: DateTime!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgAddress: String
+  orgName: String
+  wallets: [ExternalWallet!]!
+}
+
+type ExternalWallet implements Wallet {
+  address: Address!
+  chainIds: [ChainId!]!
+  contact: ExternalContact!
+  createdAt: DateTime!
+  name: String!
+  walletId: WalletId!
+}
+
+type FeeDetails {
+  gelatoFee: String
+  slippage: String
+}
+
+type FunctionAccess {
+  sig: String!
+  valueLimit: BigInt!
+}
+
+input FunctionAccessInput {
+  approvals: BigInt!
+  operation: Operation!
+  sig: String!
+  valueLimit: BigInt!
+}
+
+enum GelatoCheckEventName {
+  FailedExecution
+  TriggerCheck
+}
+
+type GelatoChecks {
+  automationManagerAddress: Address
+  blockTimestamp: String!
+  canExec: Boolean!
+  errorMessage: String
+  eventName: GelatoCheckEventName!
+  taskId: TransactionHash!
+}
+
+input GelatoChecksInput {
+  chainId: ChainId!
+  taskId: TransactionHash!
+}
+
+input GenerateTransactionInput {
+  args: String!
+  chainId: ChainId!
+  generator: String!
+  safeAddress: Address!
+}
+
+input GetAutomationExecDetailsInput {
+  chainId: ChainId!
+  safeAddress: Address!
+  txHash: String!
+}
+
+input GetAutomationInput {
+  automationManagerAddress: Address!
+  automationNonce: BigInt!
+  chainId: ChainId!
+  safeAddress: Address!
+}
+
+input GetIntentCompletedDetailsInput {
+  chainId: ChainId!
+  safeIntentHash: String!
+}
+
+input GetPriceByReservesInput {
+  chainId: ChainId!
+  mode: String
+  token0: Address!
+  token1: Address!
+}
+
+input GetTemplateInput {
+  organizationId: OrganizationId!
+  templateId: TemplateId!
+}
+
+input GrantAccessInput {
+  email: Email!
+  firstName: String!
+  lastName: String!
+}
+
+input ImportSafeInput {
+  """The address of the existing deployed SAFE."""
+  address: Address!
+  """The Chain ID of the existing deployed safe."""
+  chainId: ChainId!
+  """A name for the Safe to create."""
+  name: String!
+  """The internal Fountain ID for the organization the Safe should be in."""
+  organizationId: OrganizationId!
+}
+
+input IndividualContactInput {
+  email: Email!
+  firstName: String!
+  lastName: String!
+}
+
+type InitializeEditor implements PolicyChange {
+  groupId: String!
+}
+
+type IntentCompletedDetails {
+  initialRemovalStats: AutomationExecutionDetailsRes
+  twapExecutionStats: [AutomationExecutionDetailsRes!]
+}
+
+type InternalContact implements Contact {
+  contactId: ContactId!
+  createdAt: DateTime!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgAddress: String
+  orgName: String
+  user: User
+  wallets: [InternalWallet!]!
+}
+
+type InternalWallet implements Wallet {
+  address: Address!
+  chainIds: [ChainId!]!
+  contact: InternalContact!
+  createdAt: DateTime!
+  name: String!
+  walletId: WalletId!
+}
+
+type Invitation {
+  createdAt: DateTime!
+  email: Email!
+  expiry: DateTime!
+  firstName: String!
+  id: InvitationId!
+  invitedByUser: User!
+  lastName: String!
+  organization: Organization!
+  role: Role!
+  status: InvitationStatus!
+  updatedAt: DateTime!
+}
+
+scalar InvitationId
+
+enum InvitationStatus {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+input InviteAcceptInput {
+  firstName: String
+  id: InvitationId!
+  lastName: String
+}
+
+input InviteUserInput {
+  email: Email!
+  firstName: String!
+  lastName: String!
+  role: RoleType!
+}
+
+scalar JSON
+
+type Member {
+  joinedAt: DateTime!
+  role: Role!
+  status: MemberStatus!
+  user: User!
+}
+
+enum MemberStatus {
+  ACTIVE
+  DEACTIVATED
+}
+
+type Mutation {
+  acceptInvite(input: InviteAcceptInput!): User!
+  activateMember(input: UpdateMemberStatusInput!): UserId!
+  addSecretsToTaskIdMutation(input: AddSecretsToTaskIdInput!): Boolean!
+  addWalletsToGroup(input: AddWalletsToGroupInput!): WalletGroupId!
+  changePrice(input: ChangePriceInput!): Boolean!
+  createApiKey(input: CreateApiKeyInput!): ApiKey!
+  createContact(input: CreateContactInput!): Contact!
+  """Create a custom ABI for a contract in a chain."""
+  createCustomAbi(input: CreateCustomAbiInput!): CustomAbi!
+  """Create a new DelegateTransfer."""
+  createDelegateTransfer(input: CreateDelegateTransferInput!): DelegateTransfer!
+  createOrganization(name: String!): Organization!
+  """Create a new OwnerTransfer."""
+  createOwnerTransfer(input: CreateOwnerTransferInput!): OwnerTransfer!
+  """
+  Create a new RejectTransaction to replace an existing Transaction.
+  The new transaction will have the same Safe+nonce as the existing transaction.
+  The new transaction data will be the appropriate calls to reject the existing transaction.
+  """
+  createRejectTransaction(transactionId: TransactionId!): RejectTransaction!
+  """
+  Creates and inserts a transaction to update ownership properties for a given
+  safe.
+  """
+  createSafeOwnershipUpdateTransaction(input: CreateSafeOwnershipUpdateTransactionInput!): SafeOwnershipUpdateTransaction!
+  createTemplate(input: CreateTemplateInput!): Template!
+  """
+  Create a new UpdatePolicyTransaction to add/edit a policy for a given safe.
+  """
+  createUpdatePolicyTransaction(input: CreateUpdatePolicyTransactionInput!): UpdatePolicyTransaction!
+  createWallet(input: CreateWalletInput!): Wallet!
+  createWalletGroup(input: CreateWalletGroupInput!): WalletGroupId!
+  deactivateMember(input: UpdateMemberStatusInput!): UserId!
+  delegateProvideLiquidity(input: DelegateProvideLiquidity!): Boolean!
+  deleteApiKey(id: ApiKeyId!): ApiKey!
+  deleteInvite(id: InvitationId!): InvitationId!
+  deleteWallet(input: DeleteWalletInput!): WalletId!
+  deleteWalletGroup(input: DeleteWalletGroupInput!): WalletGroupId!
+  """Add a user to the access list. FOR INTERNAL USE ONLY."""
+  grantAccess(input: GrantAccessInput!): AccessList!
+  importSafe(input: ImportSafeInput!): Safe!
+  initiateSlackAuth(code: String!): Status!
+  inviteUsers(input: [InviteUserInput!]!, organizationId: OrganizationId!): [Invitation!]!
+  """
+  Propose a new Safe Delegate Transaction. Accepts transaction data and signature.
+  """
+  proposeDelegateTransaction(input: ProposeDelegateTransactionInput!): DelegateTransaction!
+  """
+  Propose a new Safe Owner Transaction. Accepts transaction data and signature.
+  """
+  proposeOwnerTransaction(input: ProposeOwnerTransactionInput!): OwnerTransaction!
+  proposeSafeIntent(input: ProposeSafeIntentInput!): String
+  proposeSafeIntentGroup(input: ProposeSafeIntentGroupInput!): String
+  proposeUpdateAutomationTransaction(input: ProposeUpdateAutomationInput!): TransactionIdResponse!
+  register(input: RegisterUserInput!): User!
+  rejectAutomationTemplateProposal(input: RejectAutomationTemplateProposalInput!): Boolean!
+  """Reject a Delegate Transaction."""
+  rejectDelegateTransaction(transactionId: TransactionId!): DelegateTransaction!
+  rejectInvite(id: InvitationId!): InvitationId!
+  """Resend access email to a user. FOR INTERNAL USE ONLY."""
+  resendAccessEmail(email: Email!): AccessList!
+  """Resend email verification to a user using Auth0 API."""
+  resendEmailVerification(userId: String!): Boolean!
+  resendInvite(id: InvitationId!): InvitationId!
+  sendSomeCoin(input: SendSomeCoinInput!): Boolean!
+  signSafeIntent(input: SignSafeIntentInput!): Boolean!
+  """Submit a confirmation for an existing Transaction."""
+  submitConfirmation(input: SubmitConfirmationInput!): Transaction!
+  updateApiKey(input: UpdateApiKeyInput!): ApiKey!
+  updateMemberRole(input: UpdateMemberRoleInput!): UserId!
+  updateOrganization(input: UpdateOrganizationInput!): OrganizationId!
+  updateSafe(input: UpdateSafeInput!): SafeId!
+  updateSafeIntent(input: UpdateSafeIntentInput!): String
+  updateUser(input: UpdateUserInput!): User!
+  updateWalletGroup(input: UpdateWalletGroupInput!): WalletGroupId!
+}
+
+scalar Operation
+
+input OrgWalletsInput {
+  addresses: [Address!]
+  organizationId: OrganizationId!
+}
+
+type Organization {
+  createdAt: DateTime!
+  id: OrganizationId!
+  members: [Member!]
+  name: String!
+  safes(chainId: ChainId, includeHidden: Boolean): [Safe!]
+  users(emails: [Email!]): [User]
+  wallets(addresses: [Address!]): [Wallet]
+}
+
+input OrganizationContactInput {
+  contactPersonEmail: Email!
+  contactPersonFirstName: String!
+  contactPersonLastName: String!
+  orgAddress: String!
+  orgName: String!
+}
+
+scalar OrganizationId
+
+type OwnerBatchTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+type OwnerSmartContractTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+type OwnerSwap implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  swap: SwapData!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+interface OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  """The timestamp that this Transaction was proposed."""
+  createdAt: DateTime!
+  """The user that created this Transaction."""
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  """
+  The Transaction nonce within the Safe.
+  Only one transaction can be executed for each nonce within a Safe.
+  """
+  nonce: Int!
+  """The Safe this Transaction belongs to."""
+  safe: Safe!
+  """The hash of the safe tx data that needs to be signed."""
+  safeTxHash: String!
+  """The status of this Transaction."""
+  status: TransactionStatus!
+  """The internal Fountain ID for this Transaction."""
+  transactionId: TransactionId!
+  """The data for this Transaction."""
+  txData: TransactionData!
+}
+
+enum OwnerTransactionType {
+  """
+  The __typename for owner transactions that execute a batch transaction.
+  """
+  OwnerBatchTransaction
+  """
+  The __typename for owner transactions that execute a smart contract function.
+  """
+  OwnerSmartContractTransaction
+  """The __typename for owner transactions that swap tokens."""
+  OwnerSwap
+  """The __typename for owner transactions that transfer funds out of Safe."""
+  OwnerTransfer
+  """
+  The __typename for owner transactions that reject an existing transaction.
+  """
+  RejectTransaction
+  """
+  The __typename for owner transactions that update the ownership and threshold of a Safe.
+  """
+  SafeOwnershipUpdateTransaction
+  """The __typename for owner transactions that start a new automation."""
+  StartAutomationTransaction
+  """
+  The __typename for owner transactions that update the policy rules for a Safe.
+  """
+  UpdatePolicyTransaction
+  WalletConnectTransaction
+}
+
+type OwnerTransfer implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  transfer: TransferData!
+  txData: TransactionData!
+}
+
+type PendingInvitationsResponse {
+  invitations: [Invitation!]!
+}
+
+interface PolicyChange {
+  groupId: String!
+}
+
+type PolicyRules {
+  allowlistPolicies: [AllowlistPolicy!]!
+  delegates: [Address!]!
+  groupId: String!
+  swapPolicies: [SwapPolicy!]!
+  transferControls: [TransferControls!]!
+}
+
+input PolicyRulesInput {
+  allowlistPolicies: [AllowlistPolicyInput!]!
+  delegates: [Address!]!
+  """
+  The ID of the group to modify.
+  
+  If the empty string is passed here, a new group will be created.
+  """
+  groupId: String!
+  swapPolicies: [SwapPolicyInput!]!
+  transferControls: [TransferControlsInput!]!
+}
+
+enum PolicyType {
+  Allowlist
+  SpendingLimit
+  SwapLimit
+}
+
+input PolicyTypesInput {
+  groupId: String!
+  safeId: SafeId!
+}
+
+type PriceQuote {
+  currency: String!
+  price: Float!
+  priceChange1H: Float!
+  priceChange7D: Float!
+  priceChange24H: Float!
+  priceChange30D: Float!
+  updatedAt: DateTime!
+}
+
+input ProposeDelegateTransactionInput {
+  """The group ID of the delegate defined in the Safe's policy rules."""
+  groupId: String!
+  """The metadata containing additional information for the transaction."""
+  metadata: TransactionMetadata
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+  """The final signature as a string."""
+  signature: String!
+  """
+  The public address of the signing wallet. Must be a delegate of the Safe.
+  """
+  signerAddress: Address!
+  """The data for this Transaction."""
+  txData: TransactionDataInput!
+  """The type of delegate transaction to create."""
+  txType: DelegateTransactionType!
+}
+
+input ProposeOwnerTransactionInput {
+  """
+  If starting or canceling an automation, must specify the type of automation.
+  """
+  automationType: AutomationTxType
+  """The metadata containing additional information for the transaction."""
+  metadata: TransactionMetadata
+  """The nonce for this Transaction."""
+  nonce: Int!
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+  """The final signature as a string."""
+  signature: String!
+  """
+  The public address of the signing wallet. Must be an owner of the Safe.
+  """
+  signerAddress: Address!
+  """The data for this Transaction."""
+  txData: TransactionDataInput!
+  """The type of owner transaction to create."""
+  txType: OwnerTransactionType!
+}
+
+input ProposeSafeIntentGroupInput {
+  intentsWithNames: [SafeIntentWithName!]!
+  safeId: SafeId!
+}
+
+input ProposeSafeIntentInput {
+  name: String
+  safeId: SafeId!
+  safeIntent: String!
+  """The final signature as a string."""
+  signature: String
+  """
+  The public address of the signing wallet. Must be an owner of the Safe.
+  """
+  signerAddress: Address
+}
+
+input ProposeUpdateAutomationInput {
+  name: String!
+  nonce: Int!
+  safeId: SafeId!
+  taskId: TransactionHash!
+  transactionId: TransactionId!
+  txData: TransactionDataInput!
+}
+
+type Query {
+  """Returns all users in the access list. FOR INTERNAL USE ONLY."""
+  accessList: [AccessList!]!
+  apiKeys: [ApiKey!]!
+  automation(input: GetAutomationInput!): SimpleAutomationStruct!
+  builtTransaction(id: String!): BuiltTransaction!
+  contact(id: ContactId!): Contact!
+  contacts(organizationId: OrganizationId!): [Contact!]!
+  """Get the custom ABI for a contract in a chain."""
+  customAbis(chainId: ChainId!, organizationId: OrganizationId!): [CustomAbi!]!
+  debugTransactionBuilder(chainId: ChainId!, generateInput: GenerateTransactionInput, triggersInput: String, type: AutomationType!): DebugData!
+  delegate(input: DelegateInput!): [DelegateSpending!]!
+  """
+  Check if signed in user's email is in the access list
+  Only users in the access list can register new organizations
+  """
+  emailAccess(email: Email!): AccessList!
+  generateTransactionFromArgs(input: GenerateTransactionInput!): TransactionData!
+  getAutomationExecutionDetails(input: GetAutomationExecDetailsInput!): AutomationExecutionDetailsRes!
+  getAutomationTransaction(input: AutomationTransactionInput!): StartAutomationTransaction
+  getGelatoChecks(input: GelatoChecksInput!): [GelatoChecks!]!
+  getIntentCompletedDetails(input: GetIntentCompletedDetailsInput!): IntentCompletedDetails
+  getPriceByReserves(input: GetPriceByReservesInput!): String!
+  getPriceQuote(symbol: String!): PriceQuote!
+  getWalletGroups(organizationId: OrganizationId!): [WalletGroup!]!
+  getZeroExSwapPrice(input: ZeroExSwapPriceInput!): ErrorWrappedZeroExSwapPrice!
+  getZeroExSwapQuote(input: ZeroExSwapQuoteInput!): ErrorWrappedZeroExSwapQuote!
+  invitation(id: InvitationId!): Invitation!
+  member(organizationId: OrganizationId!, userId: UserId!): Member!
+  orgWallets(input: OrgWalletsInput!): [Wallet!]!
+  organization(id: OrganizationId!): Organization!
+  pendingInvitations(orgId: OrganizationId!): PendingInvitationsResponse!
+  """
+  Returns the types of policies that are present in the
+  given rule group.
+  """
+  policyTypes(input: PolicyTypesInput!): [PolicyType!]!
+  recommendedPolicyDelegateBatch(input: RecommendedDelegateBatchInput!): RecommendedPolicyDelegateRules!
+  recommendedPolicyDelegateSmartContractTransaction(input: RecommendedDelegateSmartContractTxInput!): RecommendedPolicyDelegateRules!
+  recommendedPolicyDelegateSwap(input: RecommendedDelegateSwapInput!): RecommendedPolicyDelegateRules!
+  recommendedPolicyDelegateTransfer(input: CreateDelegateTransferInput!): RecommendedPolicyDelegateRules!
+  safe(input: SafeQueryInput!): Safe
+  safeIntent(id: String!): SafeIntent!
+  safeIntentGroup(id: String!): SafeIntentGroup
+  safeIntents(input: SafeIntentsInput!): [SafeIntent!]!
+  safes(chainId: ChainId, includeHidden: Boolean, organizationId: OrganizationId!): [Safe!]!
+  template(input: GetTemplateInput!): Template!
+  templates(organizationId: OrganizationId!): [Template!]!
+  transaction(transactionId: TransactionId!): Transaction!
+  transactions(input: TransactionsInput!): [Transaction!]!
+  user(id: UserId): User
+  userOrganizations: [Organization!]!
+  userPendingInvitations(email: Email!): [Invitation!]!
+  """Queries for a set of users within an organization."""
+  users(request: QueryUsersRequest!): QueryUsersResponse!
+  verifySlackAuth(userId: UserId!): Status!
+  wallet(id: WalletId!): Wallet!
+}
+
+input QueryUsersRequest {
+  """
+  If specified, must not be empty. Filters for users with these email
+  addresses.
+  
+  If unset, results are not filtered by email address.
+  """
+  email: [Email!]
+  """
+  The organization to scope this request to. The caller must be active
+  within this organization.
+  """
+  organizationId: OrganizationId!
+}
+
+type QueryUsersResponse {
+  """The list of users returned by the query."""
+  users: [User!]!
+}
+
+input RecommendedDelegateBatchInput {
+  safeId: SafeId!
+  smartContracts: [RecommendedDelegateSmartContractTxInput!]
+  swaps: [RecommendedDelegateSwapInput!]
+  transfers: [CreateDelegateTransferInput!]
+}
+
+input RecommendedDelegateSmartContractTxInput {
+  data: String!
+  delegateAddress: Address!
+  safeId: SafeId!
+  to: Address!
+  value: BigInt!
+}
+
+input RecommendedDelegateSwapInput {
+  buyAmount: BigInt!
+  buyToken: Address!
+  delegateAddress: Address!
+  safeId: SafeId!
+  sellAmount: BigInt!
+  sellToken: Address!
+}
+
+type RecommendedPolicyDelegateRules {
+  approvalThreshold: BigInt!
+  nextTransactionIndex: BigInt!
+  policyRules: PolicyRules!
+}
+
+input RegisterUserInput {
+  firstName: String!
+  lastName: String!
+}
+
+input RejectAutomationTemplateProposalInput {
+  safeId: SafeId!
+  transactionId: TransactionId!
+}
+
+type RejectTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+type RemoveDelegatesFromGroup implements PolicyChange {
+  delegates: [Address!]!
+  groupId: String!
+}
+
+type RemoveDestinations implements PolicyChange {
+  destinations: [Address!]!
+  groupId: String!
+  token: Address!
+}
+
+type RemoveGroupFromSafe implements PolicyChange {
+  groupId: String!
+}
+
+type RemoveGroupPolicyAccess implements PolicyChange {
+  groupId: String!
+  policies: [Address!]!
+}
+
+type RemovePositionStats {
+  receivedTokens: [TokenDetails!]!
+  removedLiquidity: String!
+  totalLiquidityBefore: String!
+}
+
+type Role {
+  name: RoleType!
+  permissions: [RolePermission!]
+}
+
+type RolePermission {
+  adminApprovalRequired: Boolean!
+  description: String
+  permission: RolePermissionType!
+}
+
+enum RolePermissionType {
+  ACTIVATE_DEACTIVATE_MEMBER
+  ADD_REMOVE_ORG_CONTACT
+  ADD_REMOVE_ORG_WALLET
+  ADD_REMOVE_SELF_WALLET
+  APPROVE_REJECT_WALLET
+  CREATE_SAFE
+  INVITE_USER
+  MODIFY_SELF_CONTACT
+  REMOVE_USER
+  UPDATE_MEMBER_ROLE
+  UPDATE_ORGANIZATION_NAME
+}
+
+enum RoleType {
+  ADMIN
+  MANAGER
+  SUPER_ADMIN
+  USER
+}
+
+type Safe {
+  """The number of owner approvals required to execute a safe transaction."""
+  approvalThreshold: Int!
+  """Current balances of the Safe."""
+  balances: [Balance!]!
+  """The ID of the blockchain that this safe is deployed on."""
+  chainId: ChainId!
+  """The current on chain nonce for the Safe."""
+  currentNonce: Int!
+  """The wallet addresses that are assigned as delegates."""
+  delegateAddresses: [String!]!
+  """The name of the Safe."""
+  name: String!
+  """The internal Fountain ID of the Organization the safe belongs to."""
+  organizationId: OrganizationId!
+  """
+  The wallet addresses that are assigned as owners.
+  These are the addresses that can update and approve policies.
+  Owners share a queue and can initiate any safe transaction.
+  """
+  ownerAddresses: [String!]!
+  """A set of rules that define the policy for the Safe."""
+  policy: [PolicyRules!]!
+  """
+  The recommended nonce for the next safe transaction based on pending transactions.
+  """
+  recommendedNonce: Int!
+  """
+  The address of the deployed SAFE contract.
+  Currently just assumes the Sepolia testnet.
+  """
+  safeAddress: Address!
+  """The internal Fountain ID for this Safe."""
+  safeId: SafeId!
+  """The state of the Safe."""
+  state: SafeState!
+}
+
+scalar SafeId
+
+type SafeIntent {
+  actionStatus: SafeIntentStatus!
+  createdAt: DateTime!
+  createdBy: User!
+  id: String!
+  isForPlayground: Boolean!
+  name: String
+  safe: Safe!
+  safeIntent: String!
+  safeIntentHash: String!
+  signatures: [SafeIntentSignature!]!
+  signaturesRequired: Int!
+  transactionStatus: TransactionStatus!
+}
+
+type SafeIntentGroup {
+  id: String!
+  safeIntents: [SafeIntent!]!
+}
+
+type SafeIntentSignature {
+  createdAt: DateTime
+  signature: String!
+  userId: UserId
+  walletAddress: Address!
+  walletId: String!
+  walletName: String
+}
+
+enum SafeIntentStatus {
+  ACTIVE
+  CANCELLED
+  COMPLETE
+  PROPOSED
+}
+
+input SafeIntentWithName {
+  name: String!
+  safeIntent: String!
+}
+
+input SafeIntentsInput {
+  actionStatuses: [SafeIntentStatus!]
+  """The organization ID to lookup transactions against."""
+  organizationId: OrganizationId!
+  safeIds: [SafeId!]
+}
+
+type SafeOwnershipUpdateTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  newThreshold: Int
+  nonce: Int!
+  ownersToAdd: [Address!]
+  ownersToRemove: [Address!]
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+input SafeQueryInput {
+  chainId: ChainId
+  safeAddress: Address
+  """Either a safeId or both safeAddress and chainId must be provided."""
+  safeId: SafeId
+  """By default we throw if the Safe is not found."""
+  throwIfNotFound: Boolean
+}
+
+enum SafeState {
+  ACTIVE
+  HIDDEN
+}
+
+input SendSomeCoinInput {
+  chainId: ChainId!
+  mode: String
+  rawAmount: String!
+  receiver: Address!
+  token: Address!
+}
+
+type SetAccessList implements PolicyChange {
+  functionAccesses: [FunctionAccess!]!
+  groupId: String!
+  target: Address!
+}
+
+type SetContractAccess implements PolicyChange {
+  allowed: Boolean!
+  groupId: String!
+  target: Address!
+}
+
+input SignSafeIntentInput {
+  safeId: SafeId!
+  safeIntentHash: String!
+  signature: String!
+  signerAddress: Address!
+}
+
+"""Classifies the type of signature collected for a confirmation."""
+enum SignerClassification {
+  """Classifies a Confirmation as safe delegate's signature."""
+  Delegate
+  """Classifies a Confirmation as a safe owner's signature."""
+  Owner
+  """
+  Classifies a Confirmation as not belonging to either an owner or a delegate.
+  
+  This can occur when the confirmation was previously collected by a valid
+  owner, but the owner was removed from the safe.
+  
+  Note that this cannot be returned for a former safe delegate -- there isn't a
+  good way to determine former safe delegates at this time.
+  """
+  Stale
+}
+
+type SimpleAutomationStruct {
+  approvalRequired: Boolean!
+  automationHash: String!
+  deadline: BigInt!
+  maxExecutions: BigInt!
+  status: BigInt!
+  taskId: String!
+  transactionIndex: BigInt!
+}
+
+type SpendingLimit {
+  approvals: BigInt!
+  timePeriod: TimePeriod!
+  valueLimit: BigInt!
+}
+
+input SpendingLimitInput {
+  approvals: BigInt!
+  timePeriod: TimePeriod!
+  valueLimit: BigInt!
+}
+
+type StartAutomationTransaction implements OwnerTransaction {
+  chainId: ChainId!
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  name: String
+  nonce: Int!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  taskId: TransactionHash
+  transactionId: TransactionId!
+  txData: TransactionData!
+  type: AutomationTxType
+}
+
+enum Status {
+  error
+  success
+}
+
+input SubmitConfirmationInput {
+  """The final signature as a string."""
+  signature: String!
+  """
+  The public address of the signing wallet. Must be an owner of the Safe.
+  """
+  signerAddress: Address!
+  """The internal Fountain ID for this Transaction."""
+  transactionId: TransactionId!
+}
+
+type SwapData {
+  buyAmount: BigInt
+  buyToken: Address!
+  recipient: Address!
+  sellAmount: BigInt!
+  sellToken: Address!
+  type: SwapType!
+}
+
+input SwapDataInput {
+  buyAmount: BigInt
+  buyToken: Address!
+  recipient: Address!
+  sellAmount: BigInt!
+  sellToken: Address!
+  type: SwapType!
+}
+
+type SwapLimit {
+  inputTokenAmount: BigInt!
+  outputToken: Address!
+  timePeriod: TimePeriod!
+}
+
+input SwapLimitInput {
+  inputTokenAmount: BigInt!
+  outputToken: Address!
+  timePeriod: TimePeriod!
+}
+
+type SwapPolicy {
+  inputToken: Address!
+  swapLimits: [SwapLimit!]!
+}
+
+input SwapPolicyInput {
+  inputToken: Address!
+  swapLimits: [SwapLimitInput!]!
+}
+
+enum SwapType {
+  LiFi
+  Uniswap
+  ZeroEx
+}
+
+type Template {
+  chainId: ChainId!
+  createdAt: DateTime!
+  createdBy: User!
+  data: String!
+  id: TemplateId!
+  name: String!
+  operation: Operation!
+  organizationId: OrganizationId!
+  to: Address!
+  value: String!
+}
+
+scalar TemplateId
+
+enum TimePeriod {
+  Daily
+  Monthly
+  Weekly
+}
+
+type TokenDetails {
+  amount: String!
+  decimals: Int
+  symbol: String
+  tokenAddress: Address!
+}
+
+union Transaction = DelegateBatchTransaction | DelegateSmartContractTransaction | DelegateSwap | DelegateTransfer | OwnerBatchTransaction | OwnerSmartContractTransaction | OwnerSwap | OwnerTransfer | RejectTransaction | SafeOwnershipUpdateTransaction | StartAutomationTransaction | UpdatePolicyTransaction | WalletConnectTransaction
+
+type TransactionConfirmationDetails {
+  """
+  List of wallets which belong to the current user, which may be used to
+  provide additional owner approvals for this transaction.
+  """
+  callerOwners: [Address!]!
+  confirmations: [Confirmation!]!
+  confirmationsRequired: Int!
+  """
+  List of wallets which can provide owner approvals for this transaction.
+  """
+  otherRemainingOwners: [Address!]!
+}
+
+type TransactionData {
+  """The data to send with this Transaction."""
+  data: String!
+  """The operation to perform with this Transaction."""
+  operation: Operation!
+  """The destination address for this Transaction."""
+  to: Address!
+  """The value to send with this Transaction."""
+  value: BigInt!
+}
+
+input TransactionDataInput {
+  """The data to send with this Transaction."""
+  data: String!
+  """The operation to perform with this Transaction."""
+  operation: Operation!
+  """The destination address for this Transaction."""
+  to: Address!
+  """The value to send with this Transaction."""
+  value: BigInt!
+}
+
+type TransactionExecutionDetails {
+  """The timestamp when this Transaction was executed."""
+  executedAt: DateTime!
+  """The status of the transaction execution."""
+  isSuccessful: Boolean!
+  """The on chain transaction hash."""
+  transactionHash: String!
+}
+
+scalar TransactionHash
+
+scalar TransactionId
+
+type TransactionIdResponse {
+  transactionId: TransactionId!
+}
+
+input TransactionMetadata {
+  """Automation name. Required for start automation transactions."""
+  automationName: String
+  """The metadata containing additional information for the transaction."""
+  swap: SwapDataInput
+  """Automation task ID. Required for start automation transactions."""
+  taskId: String
+  walletConnectDetails: WalletConnectDetailsInput
+}
+
+enum TransactionStatus {
+  """This transaction has been successfully executed."""
+  Executed
+  """
+  This transaction has been executed, but execution was unsuccessful for some
+  reason.
+  """
+  Failed
+  """
+  The transaction needs more approvals. See the corresponding ApprovalSummary
+  field for details about who can provide these approvals.
+  """
+  NeedsApprovals
+  """
+  All required approvals for this transaction have been collected. It can now be
+  executed.
+  """
+  ReadyToExecute
+  """
+  This owner transaction has all of its approvals, but its nonce is too high to
+  be executed now. It can be executed after the safe's nonce catches up.
+  """
+  ReadyToExecuteLater
+  """This transaction has been rejected."""
+  Rejected
+  """
+  This owner transaction's nonce is below the safe's nonce, and can no longer
+  be executed.
+  """
+  Replaced
+}
+
+enum TransactionType {
+  """
+  The __typename for owner transactions that cancels an existing automation.
+  """
+  CancelAutomation
+  """The __typename for owner transactions that create a new automation."""
+  CreateAutomation
+  """
+  The __typename for delegate transactions that transfer funds out of Safe.
+  """
+  DelegateTransfer
+  """The __typename for owner transactions that transfer funds out of Safe."""
+  OwnerTransfer
+  """
+  The __typename for owner transactions that pauses an existing automation.
+  """
+  PauseAutomation
+  """
+  The __typename for reject transactions that invalidate other owner transactions with same nonce.
+  """
+  RejectTransaction
+  """
+  The __typename for owner transactions that update the ownership and threshold of a Safe.
+  """
+  SafeOwnershipUpdateTransaction
+  StartAutomationTransaction
+  """
+  The __typename for owner transactions that unpauses an existing automation.
+  """
+  UnpauseAutomation
+  """
+  The __typename for owner transactions that update the policy rules for a Safe.
+  """
+  UpdatePolicyTransaction
+  WalletConnectTransaction
+}
+
+input TransactionsInput {
+  automationTxTypes: [AutomationTxType!]
+  """Filters for transactions in a specific chain."""
+  chainId: ChainId
+  minimumConfirmationsCollected: Int
+  """The organization ID to lookup transactions against."""
+  organizationId: OrganizationId!
+  """Optional SafeId parameter that filters for a specific Safe."""
+  safeId: SafeId
+  transactionIds: [TransactionId!]
+  """
+  Filters for specific transactions based on the typenames included in this array.
+  If unset, does not filter for specific transaction types.
+  If set, must not be empty.
+  """
+  transactionTypes: [TransactionType!]
+}
+
+type TransferControls {
+  destinations: [Address!]!
+  spendingLimits: [SpendingLimit!]!
+  tokenAddress: Address!
+}
+
+input TransferControlsInput {
+  destinations: [Address!]!
+  spendingLimits: [SpendingLimitInput!]!
+  tokenAddress: Address!
+}
+
+type TransferData {
+  amount: BigInt!
+  toAddress: Address!
+  tokenAddress: Address!
+}
+
+input UpdateApiKeyInput {
+  id: ApiKeyId!
+  name: String!
+}
+
+input UpdateInternalWalletInput {
+  groupIds: [WalletGroupId!]
+  name: String
+  organizationId: OrganizationId!
+  userId: UserId
+  walletId: WalletId!
+}
+
+input UpdateMemberRoleInput {
+  organizationId: OrganizationId!
+  roleId: RoleType!
+  userId: UserId!
+}
+
+input UpdateMemberStatusInput {
+  organizationId: OrganizationId!
+  userId: UserId!
+}
+
+input UpdateOrganizationInput {
+  name: String!
+  orgId: OrganizationId!
+}
+
+type UpdatePolicyTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  policyChanges: [PolicyChange!]!
+  safe: Safe!
+  safeTxHash: String!
+  status: TransactionStatus!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+input UpdateSafeInput {
+  name: String
+  safeId: SafeId!
+  state: SafeState
+}
+
+input UpdateSafeIntentInput {
+  id: String!
+  isForPlayground: Boolean!
+}
+
+input UpdateUserInput {
+  firstName: String!
+  lastName: String!
+}
+
+input UpdateWalletGroupInput {
+  groupId: WalletGroupId!
+  name: String!
+  organizationId: OrganizationId!
+}
+
+type User {
+  createdAt: DateTime!
+  email: Email!
+  firstName: String!
+  id: UserId!
+  lastName: String!
+}
+
+scalar UserId
+
+interface Wallet {
+  address: Address!
+  chainIds: [ChainId!]!
+  createdAt: DateTime!
+  name: String!
+  walletId: WalletId!
+}
+
+input WalletConnectDetailsInput {
+  eventId: String
+  pairingTopic: String!
+  requestPayload: String!
+  sourceName: String!
+  topic: String!
+  userDescription: String!
+  userTitle: String!
+}
+
+type WalletConnectTransaction implements OwnerTransaction {
+  confirmationDetails: TransactionConfirmationDetails!
+  createdAt: DateTime!
+  createdBy: User!
+  eventId: String
+  executionDetails: TransactionExecutionDetails
+  nonce: Int!
+  pairingTopic: String!
+  safe: Safe!
+  safeTxHash: String!
+  sourceName: String!
+  status: TransactionStatus!
+  topic: String!
+  transactionId: TransactionId!
+  txData: TransactionData!
+}
+
+type WalletGroup {
+  id: WalletGroupId!
+  name: String!
+  wallets: [Wallet!]!
+}
+
+scalar WalletGroupId
+
+scalar WalletId
+
+type ZeroExSwapPrice {
+  buyAmount: BigInt!
+  buyTokenAddress: Address!
+  sellAmount: BigInt!
+  sellTokenAddress: Address!
+}
+
+input ZeroExSwapPriceInput {
+  buyAmount: BigInt
+  buyToken: Address!
+  chainId: ChainId!
+  sellAmount: BigInt
+  sellToken: Address!
+  slippagePercentage: Float!
+}
+
+type ZeroExSwapQuote {
+  allowanceTarget: Address!
+  data: String!
+  to: Address!
+  value: BigInt!
+}
+
+input ZeroExSwapQuoteInput {
+  buyAmount: BigInt
+  buyToken: Address!
+  safeId: SafeId!
+  sellAmount: BigInt
+  sellToken: Address!
+  slippagePercentage: Float!
+}

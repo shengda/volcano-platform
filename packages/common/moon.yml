@@ -1,0 +1,46 @@
+language: typescript
+
+tasks:
+  # Local tasks
+  format:
+    command: prettier --write .
+    local: true
+
+  # CI tasks
+  check:
+    deps:
+      - depcruise
+      - lint
+      - stylecheck
+      - test
+      - typecheck
+    command: noop
+
+  depcruise:
+    command: depcruise src/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+
+  vitest:
+    command: vitest --run
+
+  test:
+    deps:
+      - vitest
+    command: noop
+
+  typecheck:
+    command: tsc --noEmit
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+
+  stylecheck:
+    command: prettier --check .

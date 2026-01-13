@@ -1,0 +1,442 @@
+{
+  "address": "0x384aB1800db5Dd41bC7caff57B2566461bE72969",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "safeIntentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ActionAlreadyCompleted",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "deadline",
+          "type": "uint256"
+        }
+      ],
+      "name": "DeadlineExceeded",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "IntentTransactionError",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "safe",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "safeIntentHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "IntentActionComplete",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferStarted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "acceptOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "enable",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "data",
+              "type": "bytes"
+            },
+            {
+              "internalType": "enum SafeTypes.Operation",
+              "name": "operation",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "safe",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nonce",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint16",
+              "name": "maxExecutions",
+              "type": "uint16"
+            }
+          ],
+          "internalType": "struct IntentActionManager.SafeIntent",
+          "name": "safeIntent",
+          "type": "tuple"
+        }
+      ],
+      "name": "generateSafeIntentHash",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "safeIntentHash",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pendingOwner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bytes",
+              "name": "data",
+              "type": "bytes"
+            },
+            {
+              "internalType": "enum SafeTypes.Operation",
+              "name": "operation",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "safe",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "nonce",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "deadline",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint16",
+              "name": "maxExecutions",
+              "type": "uint16"
+            }
+          ],
+          "internalType": "struct IntentActionManager.SafeIntent",
+          "name": "safeIntent",
+          "type": "tuple"
+        },
+        {
+          "internalType": "bytes",
+          "name": "ownerSignatures",
+          "type": "bytes"
+        }
+      ],
+      "name": "trigger",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x592d4c3a6b2e7977661873b29f9f80d00dfbff06ec612a7b185137d07d8313f9",
+  "receipt": {
+    "to": null,
+    "from": "0x2F0Fb47CCec623dcC125DEA7267dE8eC8Ef17565",
+    "contractAddress": "0x384aB1800db5Dd41bC7caff57B2566461bE72969",
+    "transactionIndex": 114,
+    "gasUsed": "1178790",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000800000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000080000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000800000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000004000000000000000008000000000000000000000000000000000000",
+    "blockHash": "0xfe12bdf6762637fbff3e13a50fb225b3b8627c6cd27dd5b33d672006c9bcdbbd",
+    "transactionHash": "0x592d4c3a6b2e7977661873b29f9f80d00dfbff06ec612a7b185137d07d8313f9",
+    "logs": [
+      {
+        "transactionIndex": 114,
+        "blockNumber": 20974357,
+        "transactionHash": "0x592d4c3a6b2e7977661873b29f9f80d00dfbff06ec612a7b185137d07d8313f9",
+        "address": "0x384aB1800db5Dd41bC7caff57B2566461bE72969",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000a7197dc88960e461f777bf90bc695b2e15fa6138"
+        ],
+        "data": "0x",
+        "logIndex": 304,
+        "blockHash": "0xfe12bdf6762637fbff3e13a50fb225b3b8627c6cd27dd5b33d672006c9bcdbbd"
+      }
+    ],
+    "blockNumber": 20974357,
+    "cumulativeGasUsed": "11728900",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xa7197dc88960e461F777Bf90bC695B2e15FA6138"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "ed21d1aa6e4c4a1f0e884b58da10fa66",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_owner\",\"type\":\"address\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"safeIntentHash\",\"type\":\"bytes32\"}],\"name\":\"ActionAlreadyCompleted\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"safe\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"nonce\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"}],\"name\":\"DeadlineExceeded\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"IntentTransactionError\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"safe\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"safeIntentHash\",\"type\":\"bytes32\"}],\"name\":\"IntentActionComplete\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferStarted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"acceptOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"enable\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"enum SafeTypes.Operation\",\"name\":\"operation\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"safe\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"nonce\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"uint16\",\"name\":\"maxExecutions\",\"type\":\"uint16\"}],\"internalType\":\"struct IntentActionManager.SafeIntent\",\"name\":\"safeIntent\",\"type\":\"tuple\"}],\"name\":\"generateSafeIntentHash\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"safeIntentHash\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"pendingOwner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"to\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"value\",\"type\":\"uint256\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"},{\"internalType\":\"enum SafeTypes.Operation\",\"name\":\"operation\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"safe\",\"type\":\"address\"},{\"internalType\":\"bytes32\",\"name\":\"nonce\",\"type\":\"bytes32\"},{\"internalType\":\"uint256\",\"name\":\"deadline\",\"type\":\"uint256\"},{\"internalType\":\"uint16\",\"name\":\"maxExecutions\",\"type\":\"uint16\"}],\"internalType\":\"struct IntentActionManager.SafeIntent\",\"name\":\"safeIntent\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"ownerSignatures\",\"type\":\"bytes\"}],\"name\":\"trigger\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"acceptOwnership()\":{\"details\":\"The new owner accepts the ownership transfer.\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"pendingOwner()\":{\"details\":\"Returns the address of the pending owner.\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/automations/IntentActionManager.sol\":\"IntentActionManager\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":50000},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/access/Ownable2Step.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable2Step.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Ownable} from \\\"./Ownable.sol\\\";\\n\\n/**\\n * @dev Contract module which provides access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is specified at deployment time in the constructor for `Ownable`. This\\n * can later be changed with {transferOwnership} and {acceptOwnership}.\\n *\\n * This module is used through inheritance. It will make available all functions\\n * from parent (Ownable).\\n */\\nabstract contract Ownable2Step is Ownable {\\n    address private _pendingOwner;\\n\\n    event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Returns the address of the pending owner.\\n     */\\n    function pendingOwner() public view virtual returns (address) {\\n        return _pendingOwner;\\n    }\\n\\n    /**\\n     * @dev Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one.\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual override onlyOwner {\\n        _pendingOwner = newOwner;\\n        emit OwnershipTransferStarted(owner(), newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`) and deletes any pending owner.\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual override {\\n        delete _pendingOwner;\\n        super._transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev The new owner accepts the ownership transfer.\\n     */\\n    function acceptOwnership() public virtual {\\n        address sender = _msgSender();\\n        if (pendingOwner() != sender) {\\n            revert OwnableUnauthorizedAccount(sender);\\n        }\\n        _transferOwnership(sender);\\n    }\\n}\\n\",\"keccak256\":\"0x5d3e5de9eadfa1f8a892eb2e95bbebd3e4b8c8ada5b76f104d383fea518fa688\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/automations/IntentActionManager.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport {SignatureValidatorLib} from \\\"../lib/SignatureValidatorLib.sol\\\";\\nimport {Ownable2Step, Ownable} from \\\"@openzeppelin/contracts/access/Ownable2Step.sol\\\";\\nimport {SafeTypes} from \\\"../lib/SafeTypes.sol\\\";\\nimport {ISafe} from \\\"../interfaces/ISafe.sol\\\";\\n\\ncontract IntentActionManager is Ownable2Step {\\n  event IntentActionComplete(\\n    address indexed safe,\\n    bytes32 indexed safeIntentHash\\n  );\\n\\n  struct SafeIntent {\\n    address to;\\n    uint256 value;\\n    bytes data;\\n    SafeTypes.Operation operation;\\n    address safe; // which account we can execute on behalf of\\n    bytes32 nonce; // prevent replay attacks\\n    uint256 deadline; // prevent stale data\\n    uint16 maxExecutions;\\n  }\\n\\n  error DeadlineExceeded(address safe, bytes32 nonce, uint256 deadline);\\n  error ActionAlreadyCompleted(bytes32 safeIntentHash);\\n  error IntentTransactionError();\\n\\n  mapping(bytes32 safeIntentHash => uint16 numExecutions)\\n    private executionCounts;\\n\\n  address immutable moduleAddress;\\n  bytes32 internal constant DOMAIN_SEPARATOR_TYPEHASH =\\n    keccak256(\\\"EIP712Domain(uint256 chainId,address verifyingContract)\\\");\\n\\n  bytes32 internal constant SAFE_INTENT_TYPEHASH =\\n    keccak256(\\n      \\\"SafeIntent(address to,uint256 value,bytes data,uint8 operation,address safe,uint16 maxExecutions,bytes32 nonce,uint256 deadline)\\\"\\n    );\\n\\n  constructor(address _owner) Ownable(_owner) {\\n    moduleAddress = address(this);\\n  }\\n\\n  function trigger(\\n    SafeIntent calldata safeIntent,\\n    bytes calldata ownerSignatures\\n  ) external onlyOwner {\\n    bytes32 safeIntentHash = generateSafeIntentHash(safeIntent);\\n    _verifyActionNotExceedMaxExecs(safeIntentHash, safeIntent.maxExecutions);\\n    _verifyDeadlineNotPassed(safeIntent);\\n\\n    SignatureValidatorLib._validateOwnerSignatures(\\n      safeIntent.safe,\\n      uint8(ISafe(safeIntent.safe).getThreshold()),\\n      safeIntentHash,\\n      ownerSignatures\\n    );\\n\\n    executionCounts[safeIntentHash]++;\\n\\n    // then execute the txData\\n    bool success = ISafe(safeIntent.safe).execTransactionFromModule(\\n      safeIntent.to,\\n      safeIntent.value,\\n      safeIntent.data,\\n      safeIntent.operation\\n    );\\n\\n    if (!success) {\\n      revert IntentTransactionError();\\n    }\\n    emit IntentActionComplete({\\n      safe: safeIntent.safe,\\n      safeIntentHash: safeIntentHash\\n    });\\n  }\\n\\n  function _verifyDeadlineNotPassed(SafeIntent memory safeIntent) private view {\\n    if (block.timestamp > safeIntent.deadline) {\\n      revert DeadlineExceeded(\\n        safeIntent.safe,\\n        safeIntent.nonce,\\n        safeIntent.deadline\\n      );\\n    }\\n  }\\n\\n  // should be called as a delegatecall\\n  function enable() public {\\n    ISafe(address(this)).enableModule(moduleAddress);\\n  }\\n\\n  function _verifyActionNotExceedMaxExecs(\\n    bytes32 safeIntentHash,\\n    uint16 maxExecutions\\n  ) private view {\\n    if (executionCounts[safeIntentHash] >= maxExecutions) {\\n      revert ActionAlreadyCompleted(safeIntentHash);\\n    }\\n  }\\n\\n  function generateSafeIntentHash(\\n    SafeIntent calldata safeIntent\\n  ) public view returns (bytes32 safeIntentHash) {\\n    return _generateSafeIntentHash(safeIntent, address(this));\\n  }\\n\\n  function _generateSafeIntentHash(\\n    SafeIntent calldata safeIntent,\\n    address verifyingContract\\n  ) internal view returns (bytes32 safeIntentHash) {\\n    bytes32 domainSeparator = keccak256(\\n      abi.encode(DOMAIN_SEPARATOR_TYPEHASH, block.chainid, verifyingContract)\\n    );\\n    bytes32 baseSafeIntentHash = keccak256(\\n      abi.encode(\\n        SAFE_INTENT_TYPEHASH,\\n        safeIntent.to,\\n        safeIntent.value,\\n        keccak256(safeIntent.data),\\n        safeIntent.operation,\\n        safeIntent.safe,\\n        safeIntent.maxExecutions,\\n        safeIntent.nonce,\\n        safeIntent.deadline\\n      )\\n    );\\n\\n    safeIntentHash = keccak256(\\n      abi.encodePacked(\\n        bytes1(0x19),\\n        bytes1(0x01),\\n        domainSeparator,\\n        baseSafeIntentHash\\n      )\\n    );\\n  }\\n}\\n\",\"keccak256\":\"0xeadaddb28947ddba3d80fe67cb881b06fb3c3a8d5ff09cf4710764604c7d1063\",\"license\":\"MIT\"},\"contracts/interfaces/ISafe.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.0;\\n\\nimport {SafeTypes} from \\\"../lib/SafeTypes.sol\\\";\\n\\ninterface ISafe {\\n  /// @dev Allows a Module to execute a Safe transaction without any further confirmations.\\n  /// @param to Destination address of module transaction.\\n  /// @param value Ether value of module transaction.\\n  /// @param data Data payload of module transaction.\\n  /// @param operation Operation type of module transaction.\\n  function execTransactionFromModule(\\n    address to,\\n    uint256 value,\\n    bytes calldata data,\\n    SafeTypes.Operation operation\\n  ) external returns (bool success);\\n\\n  /// @dev Allows a Module to execute a Safe transaction without any further confirmations and return data\\n  /// @param to Destination address of module transaction.\\n  /// @param value Ether value of module transaction.\\n  /// @param data Data payload of module transaction.\\n  /// @param operation Operation type of module transaction.\\n  function execTransactionFromModuleReturnData(\\n    address to,\\n    uint256 value,\\n    bytes memory data,\\n    SafeTypes.Operation operation\\n  ) external returns (bool success, bytes memory returnData);\\n\\n  function getThreshold() external view returns (uint256);\\n\\n  function enableModule(address module) external;\\n\\n  function isOwner(address owner) external view returns (bool);\\n}\\n\",\"keccak256\":\"0xa1991b7ca53e64f7d8453123e914b59d3bb690c1ec9fb7a56db06c02f17f0cf0\",\"license\":\"MIT\"},\"contracts/lib/PolicyTypes.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport {SafeTypes} from \\\"./SafeTypes.sol\\\";\\n\\nlibrary PolicyTypes {\\n  // Action taken by policy for the target transaction.\\n  enum PolicyAction {\\n    Allowed,\\n    Skipped\\n  }\\n\\n  struct PolicyOutput {\\n    PolicyAction action;\\n    uint8 approvals; // This is valid only when action is Allowed.\\n  }\\n\\n  struct FunctionAccess {\\n    bytes4 sig;\\n    uint256 valueLimit;\\n    SafeTypes.Operation operation; // Specify the allowed operation type\\n    uint8 approvals;\\n  }\\n\\n  struct Action {\\n    SafeTypes.Tx transaction;\\n    uint256 transactionIndex; // we require a transaction index to prevent replay transactions. As soon as a transaction is\\n    // validated and executed, we will automatically store that transaction as completed, so no one can submit the same\\n    // transaction again.\\n  }\\n\\n  /**\\n   * @param safe The address of the safe for which the policy is being validated\\n   * @param groupId The unique identifier of the group associated with the policy\\n   * @param action The transaction action details\\n   * @param policyProof Data proving compliance with the policy, encoded as `FunctionAccess[]`\\n   */\\n  struct ValidatePolicyTx {\\n    address safe;\\n    address delegate;\\n    bytes32 groupId;\\n    Action action;\\n    bytes policyProof;\\n  }\\n\\n  enum TimePeriod {\\n    Hourly,\\n    Daily,\\n    Weekly,\\n    Monthly\\n  }\\n\\n  struct SpentPerTimePeriod {\\n    uint256 hourlySpent;\\n    uint256 dailySpent;\\n    uint256 weeklySpent;\\n    uint256 monthlySpent;\\n    uint40 hourlyReset;\\n    uint40 dailyReset;\\n    uint40 weeklyReset;\\n    uint40 monthlyReset;\\n  }\\n\\n  struct SpentPerTimePeriodMin {\\n    uint256 hourlySpent;\\n    uint256 dailySpent;\\n    uint256 weeklySpent;\\n    uint256 monthlySpent;\\n  }\\n\\n  bytes32 constant EMPTY = bytes32(0);\\n  bytes32 constant DEACTIVATED_VALUE = bytes32(uint256(1));\\n  bytes32 constant ALLOW_ALL_VALUE = bytes32(uint256(2));\\n\\n  address constant ALLOW_ALL_ADDRESS = address(1);\\n\\n  uint24 constant SECONDS_PER_HOUR = 3600;\\n  uint24 constant SECONDS_PER_DAY = 86400;\\n  uint24 constant SECONDS_PER_WEEK = 604800;\\n  uint24 constant SECONDS_PER_MONTH = 2592000;\\n\\n  address constant ETH = 0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE;\\n}\\n\",\"keccak256\":\"0xb4571e123932c8c4c41c1fff0fdb48b3483e4444911cb8aa9b1e80a8cc449744\",\"license\":\"MIT\"},\"contracts/lib/SafeTypes.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nlibrary SafeTypes {\\n  enum Operation {\\n    Call,\\n    DelegateCall\\n  }\\n\\n  struct Tx {\\n    address to;\\n    bytes data;\\n    uint256 value;\\n    Operation operation;\\n  }\\n}\\n\",\"keccak256\":\"0x270e77bc981bcd91f27389a6d0576a1dc965be39fb8840f194c8dc385a46928d\",\"license\":\"MIT\"},\"contracts/lib/SignatureValidatorLib.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.20;\\n\\nimport {PolicyTypes} from \\\"./PolicyTypes.sol\\\";\\nimport {SafeTypes} from \\\"./SafeTypes.sol\\\";\\nimport {ISafe} from \\\"../interfaces/ISafe.sol\\\";\\n\\nlibrary SignatureValidatorLib {\\n  bytes32 internal constant DOMAIN_SEPARATOR_TYPEHASH =\\n    keccak256(\\\"EIP712Domain(uint256 chainId,address verifyingContract)\\\");\\n\\n  bytes32 internal constant DELEGATE_TX_TYPEHASH =\\n    keccak256(\\n      \\\"DelegateTx(address safe,address delegate,bytes32 groupId,address to,uint256 value,bytes data,uint8 operation,uint256 transactionIndex)\\\"\\n    );\\n\\n  /**\\n   * @dev Generates the transfer hash that should be signed to authorize a delegate transaction\\n   */\\n  function _generateDelegateTxHashData(\\n    address safe,\\n    address delegate,\\n    bytes32 groupId,\\n    PolicyTypes.Action calldata action,\\n    address verifyingContract\\n  ) internal view returns (bytes memory delegateTxData) {\\n    bytes32 domainSeparator = keccak256(\\n      abi.encode(DOMAIN_SEPARATOR_TYPEHASH, block.chainid, verifyingContract)\\n    );\\n    bytes32 baseDelegateTxHash = keccak256(\\n      abi.encode(\\n        DELEGATE_TX_TYPEHASH,\\n        safe,\\n        delegate,\\n        groupId,\\n        action.transaction.to,\\n        action.transaction.value,\\n        keccak256(action.transaction.data),\\n        action.transaction.operation,\\n        action.transactionIndex\\n      )\\n    );\\n\\n    // EIP-712 Typed Data hashing https://eips.ethereum.org/EIPS/eip-712\\n    delegateTxData = abi.encodePacked(\\n      bytes1(0x19),\\n      bytes1(0x01),\\n      domainSeparator,\\n      baseDelegateTxHash\\n    );\\n  }\\n\\n  function _generateDelegateTxHash(\\n    address safe,\\n    address delegate,\\n    bytes32 groupId,\\n    PolicyTypes.Action calldata action,\\n    address verifyingContract\\n  ) internal view returns (bytes32 delegateTxHash) {\\n    // EIP-712 Typed Data hashing https://eips.ethereum.org/EIPS/eip-712\\n    delegateTxHash = keccak256(\\n      _generateDelegateTxHashData(\\n        safe,\\n        delegate,\\n        groupId,\\n        action,\\n        verifyingContract\\n      )\\n    );\\n  }\\n\\n  function _validateDelegateSignature(\\n    address delegate,\\n    bytes32 delegateTxHash,\\n    bytes calldata signature\\n  ) internal pure {\\n    require(delegate != address(0), \\\"SignatureValidator: Invalid delegate\\\");\\n    address signer;\\n    (bytes32 r, bytes32 s, uint8 v) = splitSignature(signature);\\n    // If v is 0 then it is a contract signature\\n    if (v == 0) {\\n      revert(\\n        \\\"SignatureValidator: Contract signatures are not supported by this module\\\"\\n      );\\n    } else if (v > 30) {\\n      signer = ecrecover(\\n        keccak256(\\n          abi.encodePacked(\\\"\\\\x19Ethereum Signed Message:\\\\n32\\\", delegateTxHash)\\n        ),\\n        v - 4,\\n        r,\\n        s\\n      );\\n    } else {\\n      // Use ecrecover with the messageHash for EOA signatures\\n      signer = ecrecover(delegateTxHash, v, r, s);\\n    }\\n    require(signer == delegate, \\\"SignatureValidator: Invalid signature\\\");\\n  }\\n\\n  function _validateAutomationSignature(\\n    address automationSigner,\\n    bytes32 automationHash,\\n    SafeTypes.Tx calldata transaction,\\n    bytes calldata signature\\n  ) internal pure {\\n    require(\\n      automationSigner != address(0),\\n      \\\"SignatureValidator: Invalid automation signer\\\"\\n    );\\n    address signer;\\n    bytes32 message = keccak256(abi.encode(automationHash, transaction));\\n    (bytes32 r, bytes32 s, uint8 v) = splitSignature(signature);\\n    // If v is 0 then it is a contract signature\\n    if (v == 0) {\\n      revert(\\n        \\\"SignatureValidator: Contract signatures are not supported by this module\\\"\\n      );\\n    } else if (v > 30) {\\n      signer = ecrecover(\\n        keccak256(\\n          abi.encodePacked(\\\"\\\\x19Ethereum Signed Message:\\\\n32\\\", message)\\n        ),\\n        v - 4,\\n        r,\\n        s\\n      );\\n    } else {\\n      // Use ecrecover with the messageHash for EOA signatures\\n      signer = ecrecover(message, v, r, s);\\n    }\\n    require(\\n      signer == automationSigner,\\n      \\\"SignatureValidator: Invalid signature\\\"\\n    );\\n  }\\n\\n  function _validateOwnerSignatures(\\n    address safe,\\n    uint8 approvalThreshold,\\n    bytes32 delegateTxHash,\\n    bytes calldata signatures\\n  ) internal view {\\n    require(\\n      signatures.length >= approvalThreshold * 65,\\n      \\\"SignatureValidator: signatures.length >= approvalThreshold * 65\\\"\\n    );\\n    address lastOwner = address(0);\\n    address currentOwner;\\n    uint8 v;\\n    bytes32 r;\\n    bytes32 s;\\n    uint256 i;\\n    for (i = 0; i < approvalThreshold; i++) {\\n      (v, r, s) = splitSignatureAtPos(signatures, i);\\n      // If v is 0 then it is a contract signature\\n      if (v == 0) {\\n        revert(\\\"Contract signatures are not supported by this module\\\");\\n      } else if (v == 1) {\\n        // If v is 1 we also use msg.sender, this is so that we are compatible to the GnosisSafe signature scheme\\n        currentOwner = msg.sender;\\n      } else if (v > 30) {\\n        // To support eth_sign and similar we adjust v and hash the transferHashData with the Ethereum message prefix before applying ecrecover\\n        currentOwner = ecrecover(\\n          keccak256(\\n            abi.encodePacked(\\\"\\\\x19Ethereum Signed Message:\\\\n32\\\", delegateTxHash)\\n          ),\\n          v - 4,\\n          r,\\n          s\\n        );\\n      } else {\\n        // Use ecrecover with the messageHash for EOA signatures\\n        currentOwner = ecrecover(delegateTxHash, v, r, s);\\n      }\\n      // 0 for the recovered owner indicates that an error happened.\\n      require(\\n        ISafe(safe).isOwner(currentOwner) &&\\n          currentOwner > lastOwner && // the signatures have to be passed in alphabetic order. This seems to be the most\\n          // gas efficient way to do this, otherwise we would need to store an array.\\n          currentOwner != address(0),\\n        \\\"SignatureValidator: Signature invalid\\\"\\n      );\\n      lastOwner = currentOwner;\\n    }\\n  }\\n\\n  function splitSignature(\\n    bytes memory sig\\n  ) internal pure returns (bytes32 r, bytes32 s, uint8 v) {\\n    require(sig.length == 65, \\\"invalid signature length\\\");\\n\\n    assembly {\\n      /*\\n        First 32 bytes stores the length of the signature\\n\\n        add(sig, 32) = pointer of sig + 32\\n        effectively, skips first 32 bytes of signature\\n\\n        mload(p) loads next 32 bytes starting at the memory address p into memory\\n        */\\n\\n      // first 32 bytes, after the length prefix\\n      r := mload(add(sig, 32))\\n      // second 32 bytes\\n      s := mload(add(sig, 64))\\n      // final byte (first byte of the next 32 bytes)\\n      v := byte(0, mload(add(sig, 96)))\\n    }\\n\\n    // implicitly return (r, s, v)\\n  }\\n\\n  function splitSignatureAtPos(\\n    bytes memory signatures,\\n    uint256 pos\\n  ) internal pure returns (uint8 v, bytes32 r, bytes32 s) {\\n    // solhint-disable-next-line no-inline-assembly\\n    /// @solidity memory-safe-assembly\\n    assembly {\\n      let signaturePos := mul(0x41, pos)\\n      r := mload(add(signatures, add(signaturePos, 0x20)))\\n      s := mload(add(signatures, add(signaturePos, 0x40)))\\n      v := byte(0, mload(add(signatures, add(signaturePos, 0x60))))\\n    }\\n  }\\n}\\n\",\"keccak256\":\"0xc69cab7e204236c7565ddf05142e70bccb4ffaff55e6f0745adacd1619428f12\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60a060405234801561001057600080fd5b506040516200151738038062001517833981016040819052610031916100e0565b806001600160a01b03811661006057604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b61006981610074565b505030608052610110565b600180546001600160a01b031916905561008d81610090565b50565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b6000602082840312156100f257600080fd5b81516001600160a01b038116811461010957600080fd5b9392505050565b6080516113eb6200012c600039600061022f01526113eb6000f3fe608060405234801561001057600080fd5b50600436106100885760003560e01c8063a3907d711161005b578063a3907d7114610104578063b2b1721e1461010c578063e30c39781461011f578063f2fde38b1461013d57600080fd5b80633a426ca21461008d578063715018a6146100b357806379ba5097146100bd5780638da5cb5b146100c5575b600080fd5b6100a061009b366004610deb565b610150565b6040519081526020015b60405180910390f35b6100bb610162565b005b6100bb610176565b60005473ffffffffffffffffffffffffffffffffffffffff165b60405173ffffffffffffffffffffffffffffffffffffffff90911681526020016100aa565b6100bb6101f2565b6100bb61011a366004610e28565b610293565b60015473ffffffffffffffffffffffffffffffffffffffff166100df565b6100bb61014b366004610ee8565b6104fa565b600061015c82306105aa565b92915050565b61016a610798565b61017460006107eb565b565b600154339073ffffffffffffffffffffffffffffffffffffffff1681146101e6576040517f118cdaa700000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff821660048201526024015b60405180910390fd5b6101ef816107eb565b50565b6040517f610b592500000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000166004820152309063610b592590602401600060405180830381600087803b15801561027957600080fd5b505af115801561028d573d6000803e3d6000fd5b50505050565b61029b610798565b60006102a684610150565b90506102c2816102bd610100870160e08801610f1c565b61081c565b6102d36102ce8561104a565b610871565b61036c6102e660a0860160808701610ee8565b6102f660a0870160808801610ee8565b73ffffffffffffffffffffffffffffffffffffffff1663e75235b86040518163ffffffff1660e01b8152600401602060405180830381865afa158015610340573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061036491906110f3565b8386866108e4565b6000818152600260205260408120805461ffff169161038a8361113b565b91906101000a81548161ffff021916908361ffff1602179055505060008460800160208101906103ba9190610ee8565b73ffffffffffffffffffffffffffffffffffffffff1663468721a76103e26020880188610ee8565b60208801356103f460408a018a61115c565b61040460808c0160608d016111c8565b6040518663ffffffff1660e01b815260040161042495949392919061121e565b6020604051808303816000875af1158015610443573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061046791906112a0565b9050806104a0576040517f367bf93900000000000000000000000000000000000000000000000000000000815260040160405180910390fd5b816104b160a0870160808801610ee8565b73ffffffffffffffffffffffffffffffffffffffff167ff41782ba3e8cb715b8c7265cc9d979fc22ac05fd8f2efcd5b3a2a743f173f3a160405160405180910390a35050505050565b610502610798565b6001805473ffffffffffffffffffffffffffffffffffffffff83167fffffffffffffffffffffffff0000000000000000000000000000000000000000909116811790915561056560005473ffffffffffffffffffffffffffffffffffffffff1690565b73ffffffffffffffffffffffffffffffffffffffff167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e2270060405160405180910390a350565b604080517f47e79534a245952e8b16893a336b85a3d9ea9fa8c573f3d803afb92a794692186020820152469181019190915273ffffffffffffffffffffffffffffffffffffffff821660608201526000908190608001604080517fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0818403018152919052805160209182012091506000907fef3e2ae8566b37422791fcc0d48aa4639b3f2efa852ff6fc4c46be665117927e9061066990870187610ee8565b602087013561067b604089018961115c565b6040516106899291906112c2565b6040519081900390206106a260808a0160608b016111c8565b6106b260a08b0160808c01610ee8565b6106c36101008c0160e08d01610f1c565b8b60a001358c60c001356040516020016106e5999897969594939291906112d2565b604080517fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe081840301815282825280516020918201207f1900000000000000000000000000000000000000000000000000000000000000828501527f01000000000000000000000000000000000000000000000000000000000000006021850152602284019590955260428084019590955281518084039095018552606290920190528251920191909120949350505050565b60005473ffffffffffffffffffffffffffffffffffffffff163314610174576040517f118cdaa70000000000000000000000000000000000000000000000000000000081523360048201526024016101dd565b600180547fffffffffffffffffffffffff00000000000000000000000000000000000000001690556101ef81610d40565b60008281526002602052604090205461ffff80831691161061086d576040517f901bef44000000000000000000000000000000000000000000000000000000008152600481018390526024016101dd565b5050565b8060c001514211156101ef57608081015160a082015160c08301516040517f1fb292f400000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff9093166004840152602483019190915260448201526064016101dd565b6108ef846041611341565b60ff16811015610981576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603f60248201527f5369676e617475726556616c696461746f723a207369676e6174757265732e6c60448201527f656e677468203e3d20617070726f76616c5468726573686f6c64202a2036350060648201526084016101dd565b6000808060008060005b8960ff16811015610d33576109d788888080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250859250610db5915050565b9195509350915060ff8416600003610a71576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603460248201527f436f6e7472616374207369676e61747572657320617265206e6f74207375707060448201527f6f727465642062792074686973206d6f64756c6500000000000000000000000060648201526084016101dd565b8360ff16600103610a8457339450610ba9565b601e8460ff161115610b49576040517f19457468657265756d205369676e6564204d6573736167653a0a3332000000006020820152603c81018a9052600190605c0160405160208183030381529060405280519060200120600486610ae99190611364565b6040805160008152602081018083529390935260ff90911690820152606081018590526080810184905260a0016020604051602081039080840390855afa158015610b38573d6000803e3d6000fd5b505050602060405103519450610ba9565b6040805160008152602081018083528b905260ff861691810191909152606081018490526080810183905260019060a0016020604051602081039080840390855afa158015610b9c573d6000803e3d6000fd5b5050506020604051035194505b6040517f2f54bf6e00000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff86811660048301528c1690632f54bf6e90602401602060405180830381865afa158015610c15573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610c3991906112a0565b8015610c7057508573ffffffffffffffffffffffffffffffffffffffff168573ffffffffffffffffffffffffffffffffffffffff16115b8015610c91575073ffffffffffffffffffffffffffffffffffffffff851615155b610d1d576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602560248201527f5369676e617475726556616c696461746f723a205369676e617475726520696e60448201527f76616c696400000000000000000000000000000000000000000000000000000060648201526084016101dd565b8495508080610d2b9061137d565b91505061098b565b5050505050505050505050565b6000805473ffffffffffffffffffffffffffffffffffffffff8381167fffffffffffffffffffffffff0000000000000000000000000000000000000000831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b604102016020810151604082015160609092015160001a92909190565b60006101008284031215610de557600080fd5b50919050565b600060208284031215610dfd57600080fd5b813567ffffffffffffffff811115610e1457600080fd5b610e2084828501610dd2565b949350505050565b600080600060408486031215610e3d57600080fd5b833567ffffffffffffffff80821115610e5557600080fd5b610e6187838801610dd2565b94506020860135915080821115610e7757600080fd5b818601915086601f830112610e8b57600080fd5b813581811115610e9a57600080fd5b876020828501011115610eac57600080fd5b6020830194508093505050509250925092565b803573ffffffffffffffffffffffffffffffffffffffff81168114610ee357600080fd5b919050565b600060208284031215610efa57600080fd5b610f0382610ebf565b9392505050565b803561ffff81168114610ee357600080fd5b600060208284031215610f2e57600080fd5b610f0382610f0a565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b604051610100810167ffffffffffffffff81118282101715610f8a57610f8a610f37565b60405290565b600082601f830112610fa157600080fd5b813567ffffffffffffffff80821115610fbc57610fbc610f37565b604051601f83017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0908116603f0116810190828211818310171561100257611002610f37565b8160405283815286602085880101111561101b57600080fd5b836020870160208301376000602085830101528094505050505092915050565b803560028110610ee357600080fd5b6000610100823603121561105d57600080fd5b611065610f66565b61106e83610ebf565b815260208301356020820152604083013567ffffffffffffffff81111561109457600080fd5b6110a036828601610f90565b6040830152506110b26060840161103b565b60608201526110c360808401610ebf565b608082015260a083013560a082015260c083013560c08201526110e860e08401610f0a565b60e082015292915050565b60006020828403121561110557600080fd5b5051919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b600061ffff8083168181036111525761115261110c565b6001019392505050565b60008083357fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe184360301811261119157600080fd5b83018035915067ffffffffffffffff8211156111ac57600080fd5b6020019150368190038213156111c157600080fd5b9250929050565b6000602082840312156111da57600080fd5b610f038261103b565b6002811061121a577f4e487b7100000000000000000000000000000000000000000000000000000000600052602160045260246000fd5b9052565b73ffffffffffffffffffffffffffffffffffffffff8616815284602082015260806040820152826080820152828460a0830137600060a08483010152600060a07fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f860116830101905061129660608301846111e3565b9695505050505050565b6000602082840312156112b257600080fd5b81518015158114610f0357600080fd5b8183823760009101908152919050565b6000610120820190508a825273ffffffffffffffffffffffffffffffffffffffff808b16602084015289604084015288606084015261131460808401896111e3565b9590951660a082015261ffff9390931660c084015260e08301919091526101009091015295945050505050565b60ff818116838216029081169081811461135d5761135d61110c565b5092915050565b60ff828116828216039081111561015c5761015c61110c565b60007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff82036113ae576113ae61110c565b506001019056fea26469706673582212208e0e9d0cda2d01d1e92c3be0417ecc7b3ba76d83927e991dff46327564e2fa2764736f6c63430008140033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100885760003560e01c8063a3907d711161005b578063a3907d7114610104578063b2b1721e1461010c578063e30c39781461011f578063f2fde38b1461013d57600080fd5b80633a426ca21461008d578063715018a6146100b357806379ba5097146100bd5780638da5cb5b146100c5575b600080fd5b6100a061009b366004610deb565b610150565b6040519081526020015b60405180910390f35b6100bb610162565b005b6100bb610176565b60005473ffffffffffffffffffffffffffffffffffffffff165b60405173ffffffffffffffffffffffffffffffffffffffff90911681526020016100aa565b6100bb6101f2565b6100bb61011a366004610e28565b610293565b60015473ffffffffffffffffffffffffffffffffffffffff166100df565b6100bb61014b366004610ee8565b6104fa565b600061015c82306105aa565b92915050565b61016a610798565b61017460006107eb565b565b600154339073ffffffffffffffffffffffffffffffffffffffff1681146101e6576040517f118cdaa700000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff821660048201526024015b60405180910390fd5b6101ef816107eb565b50565b6040517f610b592500000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000000000000000166004820152309063610b592590602401600060405180830381600087803b15801561027957600080fd5b505af115801561028d573d6000803e3d6000fd5b50505050565b61029b610798565b60006102a684610150565b90506102c2816102bd610100870160e08801610f1c565b61081c565b6102d36102ce8561104a565b610871565b61036c6102e660a0860160808701610ee8565b6102f660a0870160808801610ee8565b73ffffffffffffffffffffffffffffffffffffffff1663e75235b86040518163ffffffff1660e01b8152600401602060405180830381865afa158015610340573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061036491906110f3565b8386866108e4565b6000818152600260205260408120805461ffff169161038a8361113b565b91906101000a81548161ffff021916908361ffff1602179055505060008460800160208101906103ba9190610ee8565b73ffffffffffffffffffffffffffffffffffffffff1663468721a76103e26020880188610ee8565b60208801356103f460408a018a61115c565b61040460808c0160608d016111c8565b6040518663ffffffff1660e01b815260040161042495949392919061121e565b6020604051808303816000875af1158015610443573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061046791906112a0565b9050806104a0576040517f367bf93900000000000000000000000000000000000000000000000000000000815260040160405180910390fd5b816104b160a0870160808801610ee8565b73ffffffffffffffffffffffffffffffffffffffff167ff41782ba3e8cb715b8c7265cc9d979fc22ac05fd8f2efcd5b3a2a743f173f3a160405160405180910390a35050505050565b610502610798565b6001805473ffffffffffffffffffffffffffffffffffffffff83167fffffffffffffffffffffffff0000000000000000000000000000000000000000909116811790915561056560005473ffffffffffffffffffffffffffffffffffffffff1690565b73ffffffffffffffffffffffffffffffffffffffff167f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e2270060405160405180910390a350565b604080517f47e79534a245952e8b16893a336b85a3d9ea9fa8c573f3d803afb92a794692186020820152469181019190915273ffffffffffffffffffffffffffffffffffffffff821660608201526000908190608001604080517fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0818403018152919052805160209182012091506000907fef3e2ae8566b37422791fcc0d48aa4639b3f2efa852ff6fc4c46be665117927e9061066990870187610ee8565b602087013561067b604089018961115c565b6040516106899291906112c2565b6040519081900390206106a260808a0160608b016111c8565b6106b260a08b0160808c01610ee8565b6106c36101008c0160e08d01610f1c565b8b60a001358c60c001356040516020016106e5999897969594939291906112d2565b604080517fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe081840301815282825280516020918201207f1900000000000000000000000000000000000000000000000000000000000000828501527f01000000000000000000000000000000000000000000000000000000000000006021850152602284019590955260428084019590955281518084039095018552606290920190528251920191909120949350505050565b60005473ffffffffffffffffffffffffffffffffffffffff163314610174576040517f118cdaa70000000000000000000000000000000000000000000000000000000081523360048201526024016101dd565b600180547fffffffffffffffffffffffff00000000000000000000000000000000000000001690556101ef81610d40565b60008281526002602052604090205461ffff80831691161061086d576040517f901bef44000000000000000000000000000000000000000000000000000000008152600481018390526024016101dd565b5050565b8060c001514211156101ef57608081015160a082015160c08301516040517f1fb292f400000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff9093166004840152602483019190915260448201526064016101dd565b6108ef846041611341565b60ff16811015610981576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603f60248201527f5369676e617475726556616c696461746f723a207369676e6174757265732e6c60448201527f656e677468203e3d20617070726f76616c5468726573686f6c64202a2036350060648201526084016101dd565b6000808060008060005b8960ff16811015610d33576109d788888080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250859250610db5915050565b9195509350915060ff8416600003610a71576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152603460248201527f436f6e7472616374207369676e61747572657320617265206e6f74207375707060448201527f6f727465642062792074686973206d6f64756c6500000000000000000000000060648201526084016101dd565b8360ff16600103610a8457339450610ba9565b601e8460ff161115610b49576040517f19457468657265756d205369676e6564204d6573736167653a0a3332000000006020820152603c81018a9052600190605c0160405160208183030381529060405280519060200120600486610ae99190611364565b6040805160008152602081018083529390935260ff90911690820152606081018590526080810184905260a0016020604051602081039080840390855afa158015610b38573d6000803e3d6000fd5b505050602060405103519450610ba9565b6040805160008152602081018083528b905260ff861691810191909152606081018490526080810183905260019060a0016020604051602081039080840390855afa158015610b9c573d6000803e3d6000fd5b5050506020604051035194505b6040517f2f54bf6e00000000000000000000000000000000000000000000000000000000815273ffffffffffffffffffffffffffffffffffffffff86811660048301528c1690632f54bf6e90602401602060405180830381865afa158015610c15573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610c3991906112a0565b8015610c7057508573ffffffffffffffffffffffffffffffffffffffff168573ffffffffffffffffffffffffffffffffffffffff16115b8015610c91575073ffffffffffffffffffffffffffffffffffffffff851615155b610d1d576040517f08c379a000000000000000000000000000000000000000000000000000000000815260206004820152602560248201527f5369676e617475726556616c696461746f723a205369676e617475726520696e60448201527f76616c696400000000000000000000000000000000000000000000000000000060648201526084016101dd565b8495508080610d2b9061137d565b91505061098b565b5050505050505050505050565b6000805473ffffffffffffffffffffffffffffffffffffffff8381167fffffffffffffffffffffffff0000000000000000000000000000000000000000831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b604102016020810151604082015160609092015160001a92909190565b60006101008284031215610de557600080fd5b50919050565b600060208284031215610dfd57600080fd5b813567ffffffffffffffff811115610e1457600080fd5b610e2084828501610dd2565b949350505050565b600080600060408486031215610e3d57600080fd5b833567ffffffffffffffff80821115610e5557600080fd5b610e6187838801610dd2565b94506020860135915080821115610e7757600080fd5b818601915086601f830112610e8b57600080fd5b813581811115610e9a57600080fd5b876020828501011115610eac57600080fd5b6020830194508093505050509250925092565b803573ffffffffffffffffffffffffffffffffffffffff81168114610ee357600080fd5b919050565b600060208284031215610efa57600080fd5b610f0382610ebf565b9392505050565b803561ffff81168114610ee357600080fd5b600060208284031215610f2e57600080fd5b610f0382610f0a565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052604160045260246000fd5b604051610100810167ffffffffffffffff81118282101715610f8a57610f8a610f37565b60405290565b600082601f830112610fa157600080fd5b813567ffffffffffffffff80821115610fbc57610fbc610f37565b604051601f83017fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0908116603f0116810190828211818310171561100257611002610f37565b8160405283815286602085880101111561101b57600080fd5b836020870160208301376000602085830101528094505050505092915050565b803560028110610ee357600080fd5b6000610100823603121561105d57600080fd5b611065610f66565b61106e83610ebf565b815260208301356020820152604083013567ffffffffffffffff81111561109457600080fd5b6110a036828601610f90565b6040830152506110b26060840161103b565b60608201526110c360808401610ebf565b608082015260a083013560a082015260c083013560c08201526110e860e08401610f0a565b60e082015292915050565b60006020828403121561110557600080fd5b5051919050565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b600061ffff8083168181036111525761115261110c565b6001019392505050565b60008083357fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe184360301811261119157600080fd5b83018035915067ffffffffffffffff8211156111ac57600080fd5b6020019150368190038213156111c157600080fd5b9250929050565b6000602082840312156111da57600080fd5b610f038261103b565b6002811061121a577f4e487b7100000000000000000000000000000000000000000000000000000000600052602160045260246000fd5b9052565b73ffffffffffffffffffffffffffffffffffffffff8616815284602082015260806040820152826080820152828460a0830137600060a08483010152600060a07fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0601f860116830101905061129660608301846111e3565b9695505050505050565b6000602082840312156112b257600080fd5b81518015158114610f0357600080fd5b8183823760009101908152919050565b6000610120820190508a825273ffffffffffffffffffffffffffffffffffffffff808b16602084015289604084015288606084015261131460808401896111e3565b9590951660a082015261ffff9390931660c084015260e08301919091526101009091015295945050505050565b60ff818116838216029081169081811461135d5761135d61110c565b5092915050565b60ff828116828216039081111561015c5761015c61110c565b60007fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff82036113ae576113ae61110c565b506001019056fea26469706673582212208e0e9d0cda2d01d1e92c3be0417ecc7b3ba76d83927e991dff46327564e2fa2764736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "acceptOwnership()": {
+        "details": "The new owner accepts the ownership transfer."
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "pendingOwner()": {
+        "details": "Returns the address of the pending owner."
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Starts the ownership transfer of the contract to a new account. Replaces the pending transfer if there is one. Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/automations/IntentActionManager.sol:IntentActionManager",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 156,
+        "contract": "contracts/automations/IntentActionManager.sol:IntentActionManager",
+        "label": "_pendingOwner",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_address"
+      },
+      {
+        "astId": 5211,
+        "contract": "contracts/automations/IntentActionManager.sol:IntentActionManager",
+        "label": "executionCounts",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_bytes32,t_uint16)"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_mapping(t_bytes32,t_uint16)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => uint16)",
+        "numberOfBytes": "32",
+        "value": "t_uint16"
+      },
+      "t_uint16": {
+        "encoding": "inplace",
+        "label": "uint16",
+        "numberOfBytes": "2"
+      }
+    }
+  }
+}

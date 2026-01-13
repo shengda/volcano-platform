@@ -1,0 +1,35 @@
+extend type Query {
+  """
+  Check if signed in user's email is in the access list
+  Only users in the access list can register new organizations
+  """
+  emailAccess(email: Email!): AccessList!
+  """
+  Returns all users in the access list. FOR INTERNAL USE ONLY.
+  """
+  accessList: [AccessList!]!
+}
+
+extend type Mutation {
+  """
+  Add a user to the access list. FOR INTERNAL USE ONLY.
+  """
+  grantAccess(input: GrantAccessInput!): AccessList!
+  """
+  Resend access email to a user. FOR INTERNAL USE ONLY.
+  """
+  resendAccessEmail(email: Email!): AccessList!
+}
+
+type AccessList {
+  firstName: String!
+  lastName: String!
+  email: Email!
+  createdAt: DateTime!
+}
+
+input GrantAccessInput {
+  firstName: String!
+  lastName: String!
+  email: Email!
+}

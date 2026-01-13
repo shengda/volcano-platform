@@ -1,0 +1,19 @@
+---
+import { twMerge } from "tailwind-merge";
+export interface Props {
+  class?: string;
+  variant?: "contained" | "outlined";
+}
+
+const { variant = "contained" } = Astro.props as Props;
+---
+
+<button
+  class={twMerge(
+    "text-white small-devices:text-xs py-1 px-4 rounded-md active:opacity-80 flex items-center justify-center bg-blue-500 hover:bg-blue-600 2xl:text-xl",
+    variant === "outlined" &&
+      "bg-[transparent] border border-[#DDECFF] bg-white hover:bg-gray-50 shadow text-black"
+  )}
+>
+  <slot />
+</button>

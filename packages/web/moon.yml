@@ -1,0 +1,134 @@
+language: typescript
+type: application
+dependsOn:
+  - common
+  - protocol-sdk
+
+tasks:
+  # Local tasks
+  dev:
+    deps:
+      - build
+      - api:dev
+    command: vite --force
+    local: true
+
+  format:
+    command: prettier --write .
+    local: true
+
+  typewatch:
+    deps:
+      - build
+    command: tsc --noEmit --watch
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+    local: true
+
+  check:
+    deps:
+      - depcruise
+      - format
+      - lint
+      - test
+      - typecheck
+    command: noop
+    local: true
+
+  ladle:
+    deps:
+      - codegen
+    command: pnpm ladle serve
+    local: true
+
+  # CI tasks
+  vitest:
+    deps:
+      - common:test
+      - protocol-sdk:test
+      - build
+    command: vitest --run --passWithNoTests
+
+  test:
+    deps:
+      - vitest
+    command: noop
+
+  typecheck:
+    deps:
+      - build
+      - api:typecheck
+      - protocol-sdk:typecheck
+      - common:typecheck
+    command: tsc
+    inputs:
+      - tsconfig.json
+      - "**/*.ts"
+
+  lint:
+    command: eslint . --ext ts,tsx --fix-dry-run --report-unused-disable-directives --max-warnings 0
+    inputs:
+      - .eslintrc.cjs
+      - "**/*.ts"
+      - "**/*.tsx"
+
+  depcruise:
+    command: depcruise src/ test/
+    inputs:
+      - .dependency-cruiser.cjs
+      - "**/*.ts"
+      - "**/*.tsx"
+
+  stylecheck:
+    command: prettier --check .
+
+  # Build tasks
+  build:
+    deps:
+      - codegen
+      - protocol-sdk:build
+    command: vite build
+
+  graphql-codegen:
+    deps:
+      - api:codegen
+    command: graphql-codegen --config codegen.ts
+    inputs:
+      - codegen.ts
+      - src/**/*.ts
+      - src/**/*.tsx
+    outputs:
+      - src/gql/generated
+
+  #relay:
+  #  deps:
+  #    - graphql-codegen
+  #  command: mkdir -p src/gql/relay/generated/artifacts && pnpm relay-compiler
+  #  inputs:
+  #    - codegen.ts
+  #    - src/**/*.ts
+  #    - src/**/*.tsx
+  #  outputs:
+  #    - src/gql/relay/generated/artifacts/**
+
+  codegen:
+    deps:
+      - graphql-codegen
+      #- relay
+    command: noop
+
+  # Deploy tasks
+  deploy:
+    deps:
+      - build
+    command: wrangler pages deploy dist --project-name dev-fountain-platform
+    options:
+      runInCI: false
+
+  deploy-prod:
+    deps:
+      - build
+    command: wrangler pages deploy dist --project-name fountain-platform
+    options:
+      runInCI: false

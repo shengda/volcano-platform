@@ -1,0 +1,8 @@
+{
+  "automationManager": "string",
+  "safe": "string",
+  "automationNonce": "number",
+  "transactionGenerator": "string",
+  "transactionArgs": "string",
+  "resolverTreeArgs": "string"
+}

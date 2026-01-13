@@ -1,0 +1,11 @@
+type Query
+type Mutation
+
+scalar DateTime
+scalar JSON
+scalar BigInt
+
+scalar Address
+scalar ChainId
+scalar Email
+scalar TransactionHash

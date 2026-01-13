@@ -1,0 +1,27 @@
+type Asset {
+  symbol: String!
+  chainId: ChainId!
+  name: String!
+  contractAddress: Address!
+  decimals: Int!
+  priceQuote: PriceQuote
+}
+
+type PriceQuote {
+  price: Float!
+  priceChange1H: Float!
+  priceChange24H: Float!
+  priceChange7D: Float!
+  priceChange30D: Float!
+  currency: String!
+  updatedAt: DateTime!
+}
+
+type Balance {
+  asset: Asset!
+  assetBalance: String!
+}
+
+extend type Query {
+  getPriceQuote(symbol: String!): PriceQuote!
+}

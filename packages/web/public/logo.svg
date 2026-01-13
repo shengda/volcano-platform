@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="paint0_radial_3155_347157" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-90.434532, 68.633598, -71.975121, -94.837456, 29.855593, 7.427302)">
+      <stop stop-color="#0688F8"/>
+      <stop offset="1" stop-color="#273A81"/>
+    </radialGradient>
+  </defs>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M 32 6.5 L 28.785 12.228 L 17.196 12.228 C 14.044 12.228 11.496 9.652 11.531 6.5 L 32 6.5 Z M 0 25.553 C 3.693 18.973 10.65 14.898 18.196 14.898 L 27.287 14.898 L 26.118 16.986 C 20.394 17.741 15.226 20.843 11.869 25.553 L 0 25.553 Z" fill="url(#paint0_radial_3155_347157)" transform="matrix(1, 0, 0, 1, -8.881784197001252e-16, 0)"/>
+</svg>

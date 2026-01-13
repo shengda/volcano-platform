@@ -1,0 +1,9 @@
+You have been invited to create a new organization on Fountain.
+
+Click here to set up your account: {{ acceptUrl }}
+
+Account information:
+Name: {{ name }}
+Email: {{ email }}
+
+If you are having any issues with your account, please don't hesitate to contact us by replying to this email. Thanks!

@@ -1,0 +1,11 @@
+{
+  "pnpm": {
+    "overrides": {
+      "@whatwg-node/server@0.9.19": "npm:@whatwg-node/server@0.9.18"
+    }
+  },
+  "engines": {
+    "node": "20.10.0"
+  },
+  "packageManager": "pnpm@9.11.0"
+}

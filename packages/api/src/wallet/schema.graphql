@@ -1,0 +1,162 @@
+scalar ContactId
+scalar WalletId
+scalar WalletGroupId
+
+extend type Mutation {
+  createContact(input: CreateContactInput!): Contact!
+  createWallet(input: CreateWalletInput!): Wallet!
+  createWalletGroup(input: CreateWalletGroupInput!): WalletGroupId!
+  addWalletsToGroup(input: AddWalletsToGroupInput!): WalletGroupId!
+  deleteWallet(input: DeleteWalletInput!): WalletId!
+  updateWalletGroup(input: UpdateWalletGroupInput!): WalletGroupId!
+  deleteWalletGroup(input: DeleteWalletGroupInput!): WalletGroupId!
+}
+
+extend type Query {
+  contact(id: ContactId!): Contact!
+  contacts(organizationId: OrganizationId!): [Contact!]!
+  wallet(id: WalletId!): Wallet!
+  orgWallets(input: OrgWalletsInput!): [Wallet!]!
+  getWalletGroups(organizationId: OrganizationId!): [WalletGroup!]!
+}
+
+input OrgWalletsInput {
+  organizationId: OrganizationId!
+  addresses: [Address!]
+}
+
+interface Wallet {
+  walletId: WalletId!
+  name: String!
+  address: Address!
+  createdAt: DateTime!
+  chainIds: [ChainId!]!
+}
+
+input CreateWalletInput {
+  name: String!
+  address: Address!
+  organizationId: OrganizationId!
+  contactId: ContactId!
+  groupIds: [WalletGroupId!]
+  chainIds: [ChainId!]!
+}
+
+type InternalWallet implements Wallet {
+  walletId: WalletId!
+  name: String!
+  address: Address!
+  createdAt: DateTime!
+  contact: InternalContact!
+  chainIds: [ChainId!]!
+}
+
+type ExternalWallet implements Wallet {
+  walletId: WalletId!
+  name: String!
+  address: Address!
+  createdAt: DateTime!
+  contact: ExternalContact!
+  chainIds: [ChainId!]!
+}
+
+interface Contact {
+  contactId: ContactId!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgName: String
+  orgAddress: String
+  createdAt: DateTime!
+}
+
+type InternalContact implements Contact {
+  contactId: ContactId!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgName: String
+  orgAddress: String
+  createdAt: DateTime!
+  user: User
+  wallets: [InternalWallet!]!
+}
+
+type ExternalContact implements Contact {
+  contactId: ContactId!
+  email: Email!
+  firstName: String!
+  lastName: String!
+  orgName: String
+  orgAddress: String
+  createdAt: DateTime!
+  wallets: [ExternalWallet!]!
+}
+
+enum ContactType {
+  INTERNAL
+  EXTERNAL
+}
+
+input CreateContactInput {
+  contactType: ContactType!
+  organizationContactInput: OrganizationContactInput
+  individualContactInput: IndividualContactInput
+  organizationId: OrganizationId!
+}
+
+input IndividualContactInput {
+  firstName: String!
+  lastName: String!
+  email: Email!
+}
+
+input OrganizationContactInput {
+  orgName: String!
+  orgAddress: String!
+  contactPersonFirstName: String!
+  contactPersonLastName: String!
+  contactPersonEmail: Email!
+}
+
+type WalletGroup {
+  id: WalletGroupId!
+  name: String!
+  wallets: [Wallet!]!
+}
+
+input CreateWalletGroupInput {
+  organizationId: OrganizationId!
+  walletIds: [WalletId!]!
+  name: String!
+}
+
+input AddWalletsToGroupInput {
+  groupId: WalletGroupId!
+  organizationId: OrganizationId!
+  walletIds: [WalletId!]!
+}
+
+input UpdateInternalWalletInput {
+  name: String
+  walletId: WalletId!
+  userId: UserId
+  groupIds: [WalletGroupId!]
+  organizationId: OrganizationId!
+}
+
+input DeleteWalletInput {
+  walletId: WalletId!
+  organizationId: OrganizationId!
+}
+
+input UpdateWalletGroupInput {
+  groupId: WalletGroupId!
+  organizationId: OrganizationId!
+  name: String!
+}
+
+input DeleteWalletGroupInput {
+  groupId: WalletGroupId!
+  organizationId: OrganizationId!
+}

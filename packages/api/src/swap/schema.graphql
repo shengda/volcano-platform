@@ -1,0 +1,49 @@
+type ZeroExSwapPrice {
+  buyTokenAddress: Address!
+  sellTokenAddress: Address!
+  buyAmount: BigInt!
+  sellAmount: BigInt!
+}
+
+input ZeroExSwapPriceInput {
+  chainId: ChainId!
+  sellToken: Address!
+  buyToken: Address!
+  sellAmount: BigInt
+  buyAmount: BigInt
+  slippagePercentage: Float!
+}
+
+input ZeroExSwapQuoteInput {
+  safeId: SafeId!
+  sellToken: Address!
+  buyToken: Address!
+  sellAmount: BigInt
+  buyAmount: BigInt
+  slippagePercentage: Float!
+}
+
+type ZeroExSwapQuote {
+  to: Address!
+  data: String!
+  value: BigInt!
+  allowanceTarget: Address!
+}
+
+type Error {
+  code: Int!
+  reason: String!
+  description: String
+}
+
+type ErrorResponse {
+  error: Error!
+}
+
+union ErrorWrappedZeroExSwapPrice = ZeroExSwapPrice | ErrorResponse
+union ErrorWrappedZeroExSwapQuote = ZeroExSwapQuote | ErrorResponse
+
+extend type Query {
+  getZeroExSwapPrice(input: ZeroExSwapPriceInput!): ErrorWrappedZeroExSwapPrice!
+  getZeroExSwapQuote(input: ZeroExSwapQuoteInput!): ErrorWrappedZeroExSwapQuote!
+}

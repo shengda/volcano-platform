@@ -1,0 +1,31 @@
+enum RoleType {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  USER
+}
+
+type Role {
+  name: RoleType!
+  permissions: [RolePermission!]
+}
+
+enum RolePermissionType {
+  INVITE_USER
+  REMOVE_USER
+  CREATE_SAFE
+  ADD_REMOVE_ORG_CONTACT
+  MODIFY_SELF_CONTACT
+  ADD_REMOVE_ORG_WALLET
+  ADD_REMOVE_SELF_WALLET
+  APPROVE_REJECT_WALLET
+  UPDATE_MEMBER_ROLE
+  ACTIVATE_DEACTIVATE_MEMBER
+  UPDATE_ORGANIZATION_NAME
+}
+
+type RolePermission {
+  description: String
+  permission: RolePermissionType!
+  adminApprovalRequired: Boolean!
+}
